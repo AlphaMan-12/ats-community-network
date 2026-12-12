@@ -1,0 +1,2 @@
+// Public settings only. Never put credentials or admin secrets here.
+window.ATS_NETWORK_CONFIG={apiUrl:"",discordInvite:"",serverAddress:"",serverPort:"",serverStatus:"PREPARING",playerCount:null,playerCapacity:128,region:"GLOBAL"};
