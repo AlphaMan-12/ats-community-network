@@ -1,1 +1,27 @@
-# ats-community-network
+# ATS Community Network
+
+Independent American Truck Simulator community portal and multiplayer infrastructure project.
+
+## Status
+- Website foundation: in progress
+- Google Sheets registration backend: starter included
+- Multiplayer server: not deployed
+- 128-player capacity: target only; not yet verified
+
+## Publish the website
+In repository Settings → Pages, select Deploy from a branch, branch `main`, folder `/(root)`. The homepage is `index.html`.
+
+## Registration backend
+1. Create a Google Sheet and open Extensions → Apps Script.
+2. Paste `apps-script/Code.gs`.
+3. Add Script Properties `SHEET_ID` and `SITE_ORIGIN`.
+4. Run `setupSheets()` once and authorize.
+5. Deploy as a Web App and place its URL in `config.js` as `apiUrl`.
+
+This starter collects interest registrations only. It is not a login system. Never store passwords or admin secrets in Sheets or frontend files.
+
+## Multiplayer technical gate
+The standard SCS ATS Convoy dedicated server is not a 128-player solution. A client-side convoy-size setting does not change the server-side limit. See `server/README.md`. Do not advertise 128-player capacity until a compatible implementation has been independently tested.
+
+## Principles
+No Oracle Cloud, Supabase, Floot, or mandatory paid subscriptions. Website and game-server infrastructure are separate.
