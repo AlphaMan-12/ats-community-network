@@ -29,7 +29,7 @@
 ### Dedicated-server groundwork
 - Added ATS dedicated-server setup and hosting guidance.
 - Added a Linux launch wrapper, systemd service template, installer and deployment instructions.
-- Documented that the standard official SCS ATS Convoy dedicated server supports up to 8 players per session; this project has not deployed a live server.
+- Documented the default dedicated-server configuration; the later 1.3 milestone adds ATCN's experimental 128-player target. The server remains undeployed.
 
 ## Changelog 1.2 — Registration hardening and launch readiness
 
