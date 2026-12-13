@@ -1,0 +1,47 @@
+/* Dedicated, isolated layout rules for the ATCN driver dashboard.
+   Loaded after styles.css so unrelated site styles cannot collapse the dashboard. */
+body[data-auth-page="profile"] main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body[data-auth-page="profile"] .dashboard-hero{display:block!important;width:100%!important;min-height:270px!important;padding:76px max(7vw,24px) 62px!important}
+body[data-auth-page="profile"] .dashboard-hero h1{max-width:760px!important;margin:18px 0!important}
+body[data-auth-page="profile"] .dashboard-hero p{max-width:620px!important}
+body[data-auth-page="profile"] .driver-dashboard{display:block!important;width:min(100% - 40px,1280px)!important;max-width:1280px!important;margin:0 auto!important;padding:54px 0 84px!important}
+body[data-auth-page="profile"] .dashboard-welcome{display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;margin:0 0 26px!important}
+body[data-auth-page="profile"] .dashboard-welcome>div:first-child{min-width:0!important}
+body[data-auth-page="profile"] .driver-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:16px!important;align-items:stretch!important}
+body[data-auth-page="profile"] .driver-card{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:220px!important;padding:24px!important;margin:0!important;text-align:left!important;background:linear-gradient(145deg,#101d29,#0a131d)!important;border:1px solid #203747!important}
+body[data-auth-page="profile"] .driver-identity{grid-column:1/-1!important;grid-row:auto!important;min-height:0!important}
+body[data-auth-page="profile"] .driver-card-head{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important}
+body[data-auth-page="profile"] .identity-main{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;margin:22px 0 24px!important}
+body[data-auth-page="profile"] .identity-main .profile-avatar{flex:0 0 64px!important;width:64px!important;height:64px!important;margin:0!important}
+body[data-auth-page="profile"] .driver-info-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 18px!important;width:100%!important}
+body[data-auth-page="profile"] .driver-info-grid>div{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;padding:13px 0!important}
+body[data-auth-page="profile"] .identity-actions{display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;margin-top:20px!important}
+body[data-auth-page="profile"] .driver-card>.empty-metric{display:block!important;font-size:40px!important;line-height:1!important;margin:28px 0 8px!important}
+body[data-auth-page="profile"] .driver-card>h3{font-size:12px!important;margin:0 0 10px!important}
+body[data-auth-page="profile"] .driver-card>p{font-size:11px!important;max-width:420px!important}
+body[data-auth-page="profile"] .activity-card{grid-column:1/-1!important}
+body[data-auth-page="profile"] .empty-activity{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;padding:24px 0 8px!important}
+body[data-auth-page="profile"] .quick-card{grid-column:1/-1!important}
+body[data-auth-page="profile"] .quick-card>a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important;padding:15px 2px!important}
+body[data-auth-page="profile"] .quick-card>a span{display:block!important}
+body[data-auth-page="profile"] .quick-card>a b,body[data-auth-page="profile"] .quick-card>a small{display:block!important}
+body[data-auth-page="profile"] .dashboard-disclaimer{display:block!important;width:100%!important;max-width:none!important;margin:20px auto 0!important;text-align:left!important}
+@media(max-width:850px){
+ body[data-auth-page="profile"] .driver-dashboard{width:calc(100% - 40px)!important;padding:40px 0 65px!important}
+ body[data-auth-page="profile"] .driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-auth-page="profile"] .driver-identity,body[data-auth-page="profile"] .activity-card,body[data-auth-page="profile"] .quick-card{grid-column:1/-1!important}
+ body[data-auth-page="profile"] .driver-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ body[data-auth-page="profile"] .dashboard-hero{min-height:240px!important;padding:58px 6vw 48px!important}
+ body[data-auth-page="profile"] .driver-dashboard{width:calc(100% - 32px)!important;padding:32px 0 56px!important}
+ body[data-auth-page="profile"] .dashboard-welcome{align-items:flex-start!important;flex-direction:column!important}
+ body[data-auth-page="profile"] .driver-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body[data-auth-page="profile"] .driver-identity,body[data-auth-page="profile"] .activity-card,body[data-auth-page="profile"] .quick-card{grid-column:1!important}
+ body[data-auth-page="profile"] .driver-card{min-height:0!important;padding:20px!important}
+ body[data-auth-page="profile"] .driver-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-auth-page="profile"] .identity-main{align-items:center!important}
+ body[data-auth-page="profile"] .identity-actions{align-items:stretch!important;flex-direction:column!important}
+ body[data-auth-page="profile"] .identity-actions .button{width:100%!important}
+}
+@media(max-width:380px){body[data-auth-page="profile"] .driver-info-grid{grid-template-columns:1fr!important}}
