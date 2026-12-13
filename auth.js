@@ -58,9 +58,25 @@ if (auth) {
     const avatar = document.getElementById("profile-avatar");
     if (page === "profile") {
       if (!user) { go("login.html?next=profile.html"); return; }
-      if (name) name.textContent = user.displayName || "ATCN Driver";
+      const displayName = user.displayName || "ATCN Driver";
+      if (name) name.textContent = displayName;
       if (email) email.textContent = user.email || "";
-      if (avatar) avatar.textContent = (user.displayName || user.email || "A").trim().charAt(0).toUpperCase();
+      if (avatar) avatar.textContent = displayName.trim().charAt(0).toUpperCase();
+      const welcome = document.getElementById("welcome-name");
+      if (welcome) welcome.textContent = displayName.split(/\\s+/)[0].toUpperCase();
+      const emailStatus = document.getElementById("email-status");
+      if (emailStatus) {
+        emailStatus.textContent = user.emailVerified ? "VERIFIED" : "NOT VERIFIED";
+        emailStatus.classList.toggle("profile-active", !!user.emailVerified);
+      }
+      const providers = (user.providerData || []).map(item => item.providerId === "google.com" ? "GOOGLE" : item.providerId === "password" ? "EMAIL / PASSWORD" : item.providerId.toUpperCase());
+      const method = document.getElementById("signin-method");
+      if (method) method.textContent = providers.join(" + ") || "UNKNOWN";
+      const formatDate = value => value ? new Date(value).toLocaleDateString(undefined, {day:"2-digit",month:"short",year:"numeric"}) : "—";
+      const created = document.getElementById("member-since");
+      if (created) created.textContent = formatDate(user.metadata && user.metadata.creationTime);
+      const last = document.getElementById("last-signin");
+      if (last) last.textContent = formatDate(user.metadata && user.metadata.lastSignInTime);
     } else if ((page === "login" || page === "register") && user) {
       go("profile.html");
     }
