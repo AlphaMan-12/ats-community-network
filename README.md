@@ -25,3 +25,10 @@ The standard SCS ATS Convoy dedicated server is not a 128-player solution. A cli
 
 ## Principles
 No Oracle Cloud, Supabase, Floot, or mandatory paid subscriptions. Website and game-server infrastructure are separate.
+
+
+## Changelog
+- Current website milestone: **1.1**
+- Full history: [CHANGELOG.md](CHANGELOG.md)
+- Public page: https://alphaman-12.github.io/ats-community-network/changelog.html
+- Future milestones will be recorded in both places. Major milestones advance to 2.0, 3.0, etc.
