@@ -1,0 +1,54 @@
+name: Build ATCN Windows Client
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'client/**'
+      - '.github/workflows/build-client.yml'
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish self-contained Windows x64 executable
+        run: dotnet publish client/ATCN.Client.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
+      - name: Package client
+        shell: pwsh
+        run: |
+          @'
+          ATCN Client Preview
+          -------------------
+          1. Extract the ZIP to a folder.
+          2. Run ATCN.Client.exe.
+          3. Select your ATS Documents config.cfg if it is not detected.
+          4. Choose PREPARE 128 PLAYERS.
+          5. Use LAUNCH ATS to open the game.
+
+          The utility creates a timestamped backup before changing config.cfg.
+          Use RESTORE BACKUP to revert the latest backup.
+
+          This is a configuration helper for ATS Convoy, not a replacement
+          multiplayer networking engine. Every participant must configure
+          their ATS client for the same convoy size, and the host must configure
+          a matching server. 128-player operation is experimental and not
+          guaranteed by SCS Software.
+          '@ | Set-Content publish/README.txt
+          Compress-Archive -Path publish/* -DestinationPath ATCN-Client-Windows-x64.zip -Force
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATCN-Client-Windows-x64
+          path: ATCN-Client-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
