@@ -84,3 +84,8 @@ header .brand .site-logo{display:block!important;width:200px!important;height:66
 .page-hero{position:relative!important;isolation:isolate;min-height:280px;background-color:#080d14!important;background-image:linear-gradient(90deg,rgba(5,10,17,.94) 0%,rgba(5,10,17,.82) 46%,rgba(5,10,17,.38) 100%),url("./assets/atcn-hero.webp")!important;background-position:center 48%!important;background-size:cover!important;background-repeat:no-repeat!important}
 .page-hero>*{position:relative;z-index:1}
 @media(max-width:750px){.page-hero{min-height:260px;background-image:linear-gradient(90deg,rgba(5,10,17,.95),rgba(5,10,17,.68)),url("./assets/atcn-hero.webp")!important;background-position:60% center!important}}
+
+
+/* Registration form accessibility and anti-bot field */
+.form-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.privacy-note{display:block!important;max-width:520px!important;margin-top:14px!important;color:#91a5b2!important;font-size:11px!important;line-height:1.6!important}
