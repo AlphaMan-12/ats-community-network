@@ -1,7 +1,7 @@
 # ATCN Changelog
 
 **Project:** American Truck Convoy Network  
-**Current website milestone:** 1.2  
+**Current website milestone:** 1.3  
 **Format:** Milestone-based. Patch-level commits are recorded in GitHub history; major feature groups are summarized below.
 
 ## Changelog 1.0 — Initial foundation
@@ -31,7 +31,22 @@
 - Added a Linux launch wrapper, systemd service template, installer and deployment instructions.
 - Documented that the standard official SCS ATS Convoy dedicated server supports up to 8 players per session; this project has not deployed a live server.
 
-## Changelog 1.2 — Registration hardening and launch readiness\n\n- Added a hidden honeypot field to discourage automated form submissions.\n- Added duplicate-email checks that ignore letter case and a short per-email submission cooldown.\n- Added spreadsheet-formula injection protection for submitted text.\n- Improved registration feedback and clarified that the form is an interest list, not account creation.\n- Updated registration deployment guidance and documented remaining launch requirements.\n\n## Commit-by-commit development record
+## Changelog 1.2 — Registration hardening and launch readiness
+
+- Added a hidden honeypot field to discourage automated form submissions.
+- Added duplicate-email checks that ignore letter case and a short per-email submission cooldown.
+- Added spreadsheet-formula injection protection for submitted text.
+- Improved registration feedback and clarified that the form is an interest list, not account creation.
+- Updated registration deployment guidance and documented remaining launch requirements.
+
+## Changelog 1.3 — 128-player target and Windows client preview
+
+- Set the ATCN convoy target to 128 players, subject to validation on the current ATS build.
+- Added the first Windows ATCN Client Preview to configure the local ATS Convoy size.
+- Added timestamped configuration backups and restore functionality.
+- Added an automated GitHub Actions build for a self-contained Windows x64 client package.
+- Clarified that the preview is a configuration launcher, not a replacement multiplayer networking engine.
+## Commit-by-commit development record
 
 The following entries map the recorded GitHub commits to the work they introduced. Some page branding updates were committed separately, so they are listed separately here as well.
 
