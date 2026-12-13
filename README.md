@@ -1,4 +1,4 @@
-# ATCN — American Convoy Network
+# ATCN — American Truck Convoy Network
 
 Independent American Truck Simulator community portal and multiplayer infrastructure project.
 
