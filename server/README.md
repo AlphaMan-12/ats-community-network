@@ -10,6 +10,12 @@ Official references:
 - SCS dedicated-server documentation: https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server
 - SCS announcement explaining persistent dedicated sessions: https://blog.scssoft.com/2022/12/convoy-dedicated-servers-support.html
 
+## ATCN configuration template
+
+A conservative SCS-format starting template is available at `server/server_config.template.sii`. After the dedicated server has been installed and launched once, stop it and compare its generated `server_config.sii` with this template. Preserve the generated file's structure and use the template only as a reference when setting the lobby name and default options. The template uses the documented 8-player limit, default example ports 27015/27016, no password, no Steam logon token, and no moderators. Set a password and private Steam token on the host before any public session; never commit those values to GitHub.
+
+The exported `server_packages.sii` and matching `server_packages.dat` must be placed together in the server's active home folder. With the default Windows home path, this is normally `Documents\American Truck Simulator\`. The files pasted into chat have not been byte-validated or installed on the host.
+
 ## How drivers join
 
 1. Launch ATS and open **Convoys**.
@@ -19,15 +25,9 @@ Official references:
 
 A Steam game-server logon token can provide a persistent server ID. Never publish that token in this repository or in website JavaScript.
 
-## ATCN target: 128 players
+## Player capacity
 
-Before the first test, inspect the generated files for the exact installed ATS server version. Where the build accepts these values, configure:
-
-- config_ds.cfg: uset g_max_convoy_size "128"
-- server_config.sii: max_players: 128
-- Every driver's Documents/American Truck Simulator/config.cfg: uset g_max_convoy_size "128"
-
-Use the ATCN Client Preview in client/ to set the local player value and make a timestamped backup. The server-side files must be configured separately by the host. Do not claim the session is online or supports 128 until the server starts with those settings and multiple external clients successfully join. Scale up gradually and record desync, CPU, memory and bandwidth.
+SCS's published dedicated-server configuration documents a maximum of 8 players. ATCN's initial configuration therefore uses 8. Do not set or advertise 128 players on the standard dedicated server based on an unverified client-side configuration tweak. Any future larger-capacity experiment must be separately validated against the installed server build and real clients before being described as supported.
 
 ## Requirements before the first public session
 
