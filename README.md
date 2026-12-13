@@ -29,7 +29,7 @@ No Oracle Cloud, Supabase, Floot, or mandatory paid subscriptions. Website and g
 
 
 ## Changelog
-- Current website milestone: **1.2**
+- Current website milestone: **1.3**
 - Full history: [CHANGELOG.md](CHANGELOG.md)
 - Public page: https://alphaman-12.github.io/ats-community-network/changelog.html
 - Future milestones will be recorded in both places. Major milestones advance to 2.0, 3.0, etc.
