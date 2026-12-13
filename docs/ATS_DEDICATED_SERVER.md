@@ -19,6 +19,17 @@ Official references:
 
 A Steam game-server logon token can provide a persistent server ID. Never publish that token in this repository or in website JavaScript.
 
+## ATCN 128-player configuration target
+
+The community-reported larger-Convoy setup requires matching values on the host and every driver:
+
+- ATS client: Documents/American Truck Simulator/config.cfg → uset g_max_convoy_size "128".
+- Dedicated server: config_ds.cfg → uset g_max_convoy_size "128" where supported by the installed server build.
+- Session: server_config.sii → max_players: 128 where accepted by the installed server build.
+- Every joining driver must use the same client-side setting and a compatible ATS version.
+
+ATCN Client Preview is being built to back up and set the local client value automatically. The setting alone does not prove that the server build accepts 128. The server must start, expose the intended capacity and pass a real multi-client test. If the installed build rejects the setting, we will record that result rather than claim 128 is live.
+
 ## Requirements before the first public session
 
 1. Install the ATS Dedicated Server (Steam app ID 2239530) using Steam or SteamCMD.
@@ -39,9 +50,9 @@ A dedicated server stays available only while its host machine and network remai
 ## Capacity roadmap
 
 - Phase 1: private technical test with a small group.
-- Phase 2: public test at the officially documented 8-player limit.
+- Phase 2: private test of the 128-player configuration, beginning with a small number of clients.
 - Phase 3: measure CPU, memory, network quality and stability.
-- Phase 4: investigate any legitimate, supported route to higher capacity. Do not modify clients or server binaries to bypass SCS limits, and do not promise 128 players unless a compatible server implementation is proven in repeatable tests.
+- Phase 4: scale up in controlled groups, measure desync, server load and network quality, and publish only the highest capacity that passes repeatable tests. Do not modify ATS game binaries.
 
 ## Security
 
