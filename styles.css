@@ -40,3 +40,20 @@
 .hero{background:linear-gradient(90deg,rgba(5,10,17,.98) 0%,rgba(5,10,17,.9) 28%,rgba(5,10,17,.42) 68%,rgba(5,10,17,.18) 100%),url("assets/atcn-hero.webp") right center/auto 100% no-repeat,#080d14}
 .site-logo{width:185px;height:70px;object-fit:cover;object-position:center 76%;border-radius:3px;filter:drop-shadow(0 0 8px #27d7ee55)}
 @media(max-width:750px){.hero{background:linear-gradient(90deg,rgba(5,10,17,.97),rgba(5,10,17,.76)),url("assets/atcn-hero.webp") center/cover no-repeat,#080d14}.site-logo{width:145px;height:58px}}
+
+/* Keep the construction notice visible while browsing every page. */
+.construction-banner{position:sticky;top:0;z-index:20;min-height:46px;box-shadow:0 3px 18px #f2c23026}
+header{top:46px}
+.version-chip{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:9px 14px;border:1px solid #276879;background:#0a1a24;color:#a8bbc5;font-size:10px;letter-spacing:1.5px}
+.version-chip strong{font-size:17px;color:var(--cyan)}
+.changelog-content{max-width:1000px}
+.version-block{padding:28px 0 36px;border-bottom:1px solid var(--line)}
+.version-heading{display:flex;align-items:center;gap:22px;margin-bottom:18px}
+.version-label{color:var(--cyan);font-size:10px;letter-spacing:2px;white-space:nowrap}
+.version-heading h2{font-size:24px;margin:0;letter-spacing:1px}
+.version-heading h2 small{display:block;margin-top:4px;font-size:9px;color:var(--muted)}
+.version-block h3{margin:24px 0 8px;color:var(--cyan);font-size:12px;letter-spacing:1px}
+.version-block ul{padding-left:20px;color:#a9bbc5;font-size:13px}
+.version-block li{padding:4px 0}
+.changelog-content a{color:var(--cyan);text-decoration:underline}
+@media(max-width:750px){header{top:64px}.construction-banner{min-height:64px}}
