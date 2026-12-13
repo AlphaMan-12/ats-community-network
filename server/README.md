@@ -1,10 +1,10 @@
 # ATS Multiplayer Server Workstream
 
-**Status: NOT DEPLOYED.** The ACN website and the ATS dedicated server are separate services.
+**Status: NOT DEPLOYED.** The ATCN website and the ATS dedicated server are separate services. The target session size is 128 players, pending real server/client validation.
 
 ## Confirmed SCS Convoy architecture
 
-SCS provides a free American Truck Simulator Dedicated Server tool (Steam app ID **2239530**). It runs separately from the game client and, unlike a player-hosted convoy, a dedicated session can remain running with zero players online. SCS's official documentation currently specifies **max_players: 8**. ACN must not advertise 128 slots on the standard dedicated server.
+SCS provides a free American Truck Simulator Dedicated Server tool (Steam app ID **2239530**). It runs separately from the game client and, unlike a player-hosted convoy, a dedicated session can remain running with zero players online. SCS's published dedicated-server example shows `max_players: 8`, but community guides document an experimental larger-Convoy setup using matching server and client configuration. ATCN targets 128 players; this is not an SCS-supported guarantee and must be validated against the installed ATS version.
 
 Official references:
 - SCS dedicated-server documentation: https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server
@@ -13,11 +13,21 @@ Official references:
 ## How drivers join
 
 1. Launch ATS and open **Convoys**.
-2. Search for the ACN lobby name, or use the dedicated server's search ID.
+2. Search for the ATCN lobby name, or use the dedicated server's search ID.
 3. Confirm the required ATS version and server package compatibility.
 4. Join using the published password policy, if one is configured.
 
 A Steam game-server logon token can provide a persistent server ID. Never publish that token in this repository or in website JavaScript.
+
+## ATCN target: 128 players
+
+Before the first test, inspect the generated files for the exact installed ATS server version. Where the build accepts these values, configure:
+
+- config_ds.cfg: uset g_max_convoy_size "128"
+- server_config.sii: max_players: 128
+- Every driver's Documents/American Truck Simulator/config.cfg: uset g_max_convoy_size "128"
+
+Use the ATCN Client Preview in client/ to set the local player value and make a timestamped backup. The server-side files must be configured separately by the host. Do not claim the session is online or supports 128 until the server starts with those settings and multiple external clients successfully join. Scale up gradually and record desync, CPU, memory and bandwidth.
 
 ## Requirements before the first public session
 
@@ -39,9 +49,9 @@ A dedicated server stays available only while its host machine and network remai
 ## Capacity roadmap
 
 - Phase 1: private technical test with a small group.
-- Phase 2: public test at the officially documented 8-player limit.
+- Phase 2: private test of the 128-player target, starting with a small number of clients.
 - Phase 3: measure CPU, memory, network quality and stability.
-- Phase 4: investigate any legitimate, supported route to higher capacity. Do not modify clients or server binaries to bypass SCS limits, and do not promise 128 players unless a compatible server implementation is proven in repeatable tests.
+- Phase 4: scale up in controlled groups and publish only the highest capacity that passes repeatable tests. Do not modify ATS game binaries.
 
 ## Security
 
