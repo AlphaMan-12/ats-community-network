@@ -63,7 +63,7 @@ if (auth) {
       if (email) email.textContent = user.email || "";
       if (avatar) avatar.textContent = displayName.trim().charAt(0).toUpperCase();
       const welcome = document.getElementById("welcome-name");
-      if (welcome) welcome.textContent = displayName.split(/\\s+/)[0].toUpperCase();
+      if (welcome) welcome.textContent = displayName.split(/\s+/)[0].toUpperCase();
       const emailStatus = document.getElementById("email-status");
       if (emailStatus) {
         emailStatus.textContent = user.emailVerified ? "VERIFIED" : "NOT VERIFIED";
