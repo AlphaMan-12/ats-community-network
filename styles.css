@@ -59,14 +59,14 @@ header{top:46px}
 @media(max-width:750px){header{top:64px}.construction-banner{min-height:64px}}
 
 
-/* ATCN visual refresh: clean wordmark and CSS-built highway hero.
-   Avoid cropping the old hero artwork into the header. */
-.brand{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;line-height:1}
-.brand-mark{font-size:31px;font-weight:900;letter-spacing:-2px;color:#f2f7fa;text-shadow:0 0 18px #27d7ee22}
-.brand-mark span{color:var(--cyan);font-size:17px;letter-spacing:-1px;margin-left:5px}
-.brand-subtitle{font-size:7px;letter-spacing:1.35px;color:#91a5b2;white-space:nowrap}
+
+/* ATCN visibility and hero artwork correction */
+.brand{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-width:190px;min-height:58px;position:relative;z-index:10;color:#f2f7fa!important;opacity:1!important;visibility:visible!important;line-height:1}
+.brand-mark{display:block!important;font-size:32px!important;font-weight:900!important;letter-spacing:-2px;color:#f2f7fa!important;text-shadow:0 0 18px #27d7ee55}
+.brand-mark span{color:#27d7ee!important;font-size:18px!important;letter-spacing:-1px;margin-left:5px}
+.brand-subtitle{display:block!important;font-size:7px!important;letter-spacing:1.35px;color:#b6c7d0!important;white-space:nowrap}
 .site-logo{display:none!important}
-.hero{isolation:isolate;background:radial-gradient(ellipse at 78% 44%,#123847 0%,#0a1a25 32%,transparent 65%),linear-gradient(100deg,#060b12 0%,#08131d 58%,#0b202b 100%)!important}
-.hero:before{content:"";display:block!important;position:absolute;z-index:-1;pointer-events:none;right:-2%;bottom:0;width:62%;height:76%;opacity:.7;clip-path:polygon(39% 0,61% 0,100% 100%,0 100%);background:linear-gradient(90deg,transparent 49.6%,#d8f7ff 49.8%,#d8f7ff 50.2%,transparent 50.4%),repeating-linear-gradient(180deg,transparent 0 42px,#27d7ee30 43px 45px,transparent 46px 88px),linear-gradient(180deg,#102d3b,#071018);border-top:1px solid #27d7ee66;box-shadow:0 -20px 90px #27d7ee18}
-.hero:after{content:"";display:block!important;position:absolute;z-index:-1;right:29%;bottom:0;width:1px;height:68%;background:linear-gradient(transparent,#27d7ee88,transparent);transform:skewX(-23deg);box-shadow:110px 0 0 #27d7ee55,-110px 0 0 #27d7ee55}
-@media(max-width:750px){.brand-mark{font-size:27px}.brand-subtitle{font-size:6px;letter-spacing:1px}.hero:before{right:-30%;width:100%;opacity:.38}.hero:after{display:none!important}}
+.hero{isolation:auto!important;position:relative;background:linear-gradient(90deg,rgba(5,10,17,.96) 0%,rgba(5,10,17,.82) 38%,rgba(5,10,17,.35) 100%),url("assets/atcn-hero.webp") center center/cover no-repeat,#080d14!important}
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero>*{position:relative;z-index:1}
+@media(max-width:750px){.brand{min-width:160px;min-height:52px}.brand-mark{font-size:28px!important}.brand-subtitle{font-size:6px!important}.hero{background:linear-gradient(90deg,rgba(5,10,17,.95),rgba(5,10,17,.65)),url("assets/atcn-hero.webp") center/cover no-repeat,#080d14!important}}
