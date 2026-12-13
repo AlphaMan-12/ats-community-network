@@ -172,3 +172,22 @@ header .brand .site-logo{display:block!important;width:200px!important;height:66
 .auth-status:empty{display:none}
 @media(max-width:750px){.driver-dashboard{padding:42px 5vw 65px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.driver-grid{grid-template-columns:1fr}.driver-identity{grid-row:auto}.activity-card,.quick-card{grid-column:auto}}
 @media(max-width:430px){.driver-info-grid{grid-template-columns:1fr}.identity-main{align-items:flex-start}.identity-main h3{font-size:17px}.identity-actions{align-items:stretch;flex-direction:column}.identity-actions .button{width:100%}}
+
+/* Dashboard layout correction: consistent grid and page alignment */
+.driver-dashboard{width:min(100%,1280px);padding:clamp(34px,5vw,64px) clamp(20px,5vw,64px) 84px;margin-inline:auto}
+.dashboard-hero{min-height:270px;padding:76px clamp(24px,7vw,100px) 62px}
+.dashboard-hero h1{max-width:760px;margin:18px 0}
+.dashboard-hero p{max-width:620px}
+.dashboard-welcome{width:100%;align-items:center}
+.driver-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;align-items:stretch;gap:16px}
+.driver-card{width:100%;min-width:0;min-height:220px;padding:clamp(18px,2.2vw,26px)}
+.driver-identity{grid-column:1/-1;grid-row:auto;min-height:0}
+.identity-main{min-width:0}
+.driver-info-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.activity-card{grid-column:span 2}
+.quick-card{grid-column:span 1}
+.driver-card p,.empty-activity p{line-height:1.65}
+.dashboard-disclaimer{width:100%;max-width:none;padding-inline:2px}
+@media(max-width:900px){.driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-identity,.activity-card,.quick-card{grid-column:1/-1}.driver-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dashboard-hero{padding:58px 6vw 48px;min-height:240px}.dashboard-hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-2.5px}.driver-dashboard{padding:34px 5vw 58px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.driver-grid{grid-template-columns:minmax(0,1fr);gap:12px}.driver-identity,.activity-card,.quick-card{grid-column:1}.driver-info-grid{grid-template-columns:1fr 1fr}.driver-card{min-height:0}.identity-main{gap:13px}.identity-main h3{font-size:clamp(16px,5vw,21px)}}
+@media(max-width:380px){.driver-info-grid{grid-template-columns:1fr}.driver-card-head{align-items:flex-start}.dashboard-live{white-space:normal}}
