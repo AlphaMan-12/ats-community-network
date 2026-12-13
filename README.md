@@ -23,7 +23,7 @@ This starter collects driver-interest registrations only. It is not a login syst
 ## Multiplayer technical gate
 The standard SCS ATS Convoy dedicated server is not a 128-player solution. A client-side convoy-size setting does not change the server-side limit. See `server/README.md`. Do not advertise 128-player capacity until a compatible implementation has been independently tested.
 
-## Principles
+## Hosting assessment\nSee [docs/FREE_HOSTING_ASSESSMENT.md](docs/FREE_HOSTING_ASSESSMENT.md) for the current comparison of free hosting options. The website is hosted separately from the game server.\n\n## Principles
 No Oracle Cloud, Supabase, Floot, or mandatory paid subscriptions. Website and game-server infrastructure are separate.
 
 
