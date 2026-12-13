@@ -191,11 +191,11 @@ internal sealed class MainForm : Form
         try
         {
             var content = File.ReadAllText(_configPath!);
-            var pattern = new Regex("(?m)^(\\\\s*uset\\\\s+g_max_convoy_size\\\\s+\")[^\"]*(\".*)$");
+            var pattern = new Regex("(?m)^(\\s*uset\\s+g_max_convoy_size\\s+\")[^\"]*(\".*)$");
             var replacement = "$1" + TargetSize + "$2";
             string updated;
             if (pattern.IsMatch(content)) updated = pattern.Replace(content, replacement, 1);
-            else updated = content.TrimEnd() + Environment.NewLine + $"uset g_max_convoy_size \\"{TargetSize}\\"" + Environment.NewLine;
+            else updated = content.TrimEnd() + Environment.NewLine + $"uset g_max_convoy_size \"{TargetSize}\"" + Environment.NewLine;
 
             if (updated == content)
             {
