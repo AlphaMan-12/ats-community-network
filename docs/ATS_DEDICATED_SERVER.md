@@ -1,10 +1,10 @@
 # ATS Multiplayer Server Workstream
 
-**Status: NOT DEPLOYED.** The ACN website and the ATS dedicated server are separate services.
+**Status: NOT DEPLOYED.** The ATCN website and the ATS dedicated server are separate services.
 
 ## Confirmed SCS Convoy architecture
 
-SCS provides a free American Truck Simulator Dedicated Server tool (Steam app ID **2239530**). It runs separately from the game client and, unlike a player-hosted convoy, a dedicated session can remain running with zero players online. SCS's official documentation currently specifies **max_players: 8**. ACN must not advertise 128 slots on the standard dedicated server.
+SCS provides a free American Truck Simulator Dedicated Server tool (Steam app ID **2239530**). It runs separately from the game client and, unlike a player-hosted convoy, a dedicated session can remain running with zero players online. SCS's official documentation currently specifies **max_players: 8**. ATCN must not advertise 128 slots on the standard dedicated server.
 
 Official references:
 - SCS dedicated-server documentation: https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server
@@ -13,7 +13,7 @@ Official references:
 ## How drivers join
 
 1. Launch ATS and open **Convoys**.
-2. Search for the ACN lobby name, or use the dedicated server's search ID.
+2. Search for the ATCN lobby name, or use the dedicated server's search ID.
 3. Confirm the required ATS version and server package compatibility.
 4. Join using the published password policy, if one is configured.
 
@@ -46,3 +46,22 @@ A dedicated server stays available only while its host machine and network remai
 ## Security
 
 Keep Steam tokens, server passwords, admin credentials and any private keys out of GitHub and all public frontend files. Use environment variables or a private host-side configuration file.
+
+
+## Free-hosting assessment (December 2026)
+
+The website and the game server have different hosting needs. GitHub Pages is suitable for the static website, but it cannot run the ATS server process.
+
+| Provider / route | What the free offer provides | Suitability for an always-on ATS dedicated server |
+|---|---|---|
+| Google Cloud Compute Engine | One eligible non-preemptible e2-micro VM in selected US regions, 30 GB standard disk and 1 GB monthly outbound transfer under the Free Tier | Technically a general-purpose VM, but the tiny shared VM, US-only free regions and very small outbound allowance make it an unproven and likely poor fit for an ATS session. Billing account and eligibility conditions apply. |
+| Render free web service | Free web services for testing, with 750 workspace instance-hours monthly | Not suitable: free web services sleep after 15 minutes without inbound traffic, have no persistent disk, and are not a general-purpose UDP game-server VM. |
+| AWS Free Tier | Time-limited free credits/benefits for eligible new accounts | Not a permanent zero-cost hosting plan; do not use as the long-term 24/7 promise. |
+| Existing Windows/Linux PC | No cloud compute bill if the machine is already owned | Practical fallback for a test server, but it is online only while the PC, power and internet connection stay available; public access may require router port forwarding. |
+
+Official provider limits can change. Recheck the linked terms before creating a cloud resource:
+- Google Cloud Free Tier: https://docs.cloud.google.com/free/docs/free-cloud-features
+- Render free service limitations: https://render.com/docs/free
+- AWS EC2 Free Tier: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html
+
+**Decision:** Do not deploy the ATS server to Render's free web-service tier. Keep GitHub Pages for the website. Treat Google Cloud's e2-micro as a possible lab experiment only, not a confirmed production host. No provider has been verified as offering a permanently free, adequately sized, publicly reachable ATS dedicated server with guaranteed 24/7 uptime. The server remains **NOT DEPLOYED** until an actual host passes the external-join test.
