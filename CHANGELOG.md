@@ -31,11 +31,6 @@
 - Added a Linux launch wrapper, systemd service template, installer and deployment instructions.
 - Documented that the standard official SCS ATS Convoy dedicated server supports up to 8 players per session; this project has not deployed a live server.
 
-### Branding and documentation
-- Renamed the project to **ATCN — American Truck Convoy Network**.
-- Applied the full name, logo and artwork consistently across the site and project documentation.
-- Clarified that ATCN is an independent community project and is not affiliated with SCS Software.
-
 ## Commit-by-commit development record
 
 The following entries map the recorded GitHub commits to the work they introduced. Some page branding updates were committed separately, so they are listed separately here as well.
