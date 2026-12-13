@@ -19,16 +19,11 @@ Official references:
 
 A Steam game-server logon token can provide a persistent server ID. Never publish that token in this repository or in website JavaScript.
 
-## ATCN 128-player configuration target
+## Player capacity
 
-The community-reported larger-Convoy setup requires matching values on the host and every driver:
+SCS's published dedicated-server configuration documents a maximum of 8 players. ATCN's initial configuration therefore uses 8. Do not set or advertise 128 players on the standard dedicated server based on an unverified client-side configuration tweak. Any future larger-capacity experiment must be separately validated against the installed server build and real clients before being described as supported.
 
-- ATS client: Documents/American Truck Simulator/config.cfg → uset g_max_convoy_size "128".
-- Dedicated server: config_ds.cfg → uset g_max_convoy_size "128" where supported by the installed server build.
-- Session: server_config.sii → max_players: 128 where accepted by the installed server build.
-- Every joining driver must use the same client-side setting and a compatible ATS version.
-
-ATCN Client Preview is being built to back up and set the local client value automatically. The setting alone does not prove that the server build accepts 128. The server must start, expose the intended capacity and pass a real multi-client test. If the installed build rejects the setting, we will record that result rather than claim 128 is live.
+A conservative SCS-format starting template is available at `server/server_config.template.sii`. After the dedicated server has been installed and launched once, stop it and compare its generated `server_config.sii` with this template. Keep secrets out of GitHub.
 
 ## Requirements before the first public session
 
