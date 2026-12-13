@@ -1,0 +1,20 @@
+[Unit]
+Description=American Truck Simulator Dedicated Server (ACN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acn
+WorkingDirectory=/opt/acn-ats-server
+Environment=HOME=/home/acn
+Environment=XDG_DATA_HOME=/home/acn/.local/share
+ExecStart=/opt/acn-ats-server/scripts/run-server.sh
+Restart=always
+RestartSec=10
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
