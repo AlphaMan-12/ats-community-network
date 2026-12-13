@@ -124,3 +124,51 @@ header .brand .site-logo{display:block!important;width:200px!important;height:66
 @media(max-width:600px){.auth-wrap{padding:45px 5vw 65px}.auth-panel{padding:24px 19px}.auth-links{flex-direction:column}}
 /* Keep empty authentication feedback elements from leaving blank space. */
 .auth-status:empty{display:none}
+
+/* ATCN driver dashboard */
+.dashboard-hero{min-height:300px}
+.driver-dashboard{padding:58px 7vw 90px;max-width:1450px;margin:auto}
+.dashboard-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:28px}
+.dashboard-welcome h2{font-size:clamp(26px,4vw,42px);letter-spacing:-1.8px;margin:12px 0 8px}
+.dashboard-welcome h2 span{color:var(--cyan)}
+.dashboard-welcome p{margin:0;color:var(--muted);font-size:12px}
+.dashboard-live{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #245744;background:#0c211c;color:#8df0bc;font-size:9px;letter-spacing:1px;white-space:nowrap}
+.dashboard-live i{width:8px;height:8px;border-radius:50%;background:#59e0a0;box-shadow:0 0 10px #59e0a0}
+.driver-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.driver-card{padding:24px;background:linear-gradient(145deg,#101d29,#0a131d);border:1px solid var(--line);min-width:0}
+.driver-identity{grid-row:span 2}
+.driver-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.driver-tag{padding:5px 8px;border:1px solid #276879;color:var(--cyan);font-size:8px;letter-spacing:1px}
+.planned-tag{border-color:#66532e;color:#dfb765}
+.identity-main{display:flex;align-items:center;gap:18px;margin:22px 0 24px}
+.identity-main .profile-avatar{flex:0 0 64px;width:64px;height:64px;margin:0}
+.identity-main h3{font-size:21px;letter-spacing:.4px;margin:0 0 3px;overflow-wrap:anywhere}
+.identity-main .profile-email{margin:0}
+.driver-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;border-top:1px solid var(--line)}
+.driver-info-grid>div{display:flex;flex-direction:column;gap:5px;padding:13px 0;border-bottom:1px solid #1c303d;min-width:0}
+.driver-info-grid span{font-size:8px;letter-spacing:1.2px;color:var(--muted)}
+.driver-info-grid strong{font-size:10px;letter-spacing:.4px;color:#e7f2f6;overflow-wrap:anywhere}
+.driver-info-grid .profile-active{color:#59e0a0}
+.identity-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.identity-actions .button{margin:0;min-width:150px}
+.identity-actions .auth-status{flex:1;margin:0}
+.driver-card>.empty-metric{font-size:40px;line-height:1;color:#5d7582;margin:28px 0 8px}
+.driver-card>h3{font-size:12px;letter-spacing:1px;margin:0 0 10px}
+.driver-card>p{font-size:11px;color:var(--muted);max-width:420px}
+.card-footnote{margin-top:25px;padding-top:12px;border-top:1px solid var(--line);font-size:8px;letter-spacing:1.1px;color:#718895}
+.activity-card{grid-column:1/-1}
+.empty-activity{display:flex;align-items:center;gap:18px;padding:24px 0 8px}
+.activity-mark{font-size:24px;font-weight:900;color:var(--cyan);letter-spacing:-3px}
+.empty-activity strong{font-size:10px;letter-spacing:1px}
+.empty-activity p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.quick-card{grid-column:1/-1}
+.quick-card>a{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 2px;border-bottom:1px solid #1c303d}
+.quick-card>a:last-child{border-bottom:0}
+.quick-card>a b,.quick-card>a small{display:block}
+.quick-card>a b{font-size:10px;letter-spacing:1px}
+.quick-card>a small{font-size:9px;letter-spacing:.3px;margin-top:3px}
+.quick-card>a>strong{color:var(--cyan);font-size:18px}
+.dashboard-disclaimer{max-width:900px;margin:20px auto 0;color:#718895;font-size:10px;line-height:1.7}
+.auth-status:empty{display:none}
+@media(max-width:750px){.driver-dashboard{padding:42px 5vw 65px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.driver-grid{grid-template-columns:1fr}.driver-identity{grid-row:auto}.activity-card,.quick-card{grid-column:auto}}
+@media(max-width:430px){.driver-info-grid{grid-template-columns:1fr}.identity-main{align-items:flex-start}.identity-main h3{font-size:17px}.identity-actions{align-items:stretch;flex-direction:column}.identity-actions .button{width:100%}}
