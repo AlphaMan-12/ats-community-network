@@ -1,4 +1,4 @@
-# ATS Community Network
+# ACN — American Convoy Network
 
 Independent American Truck Simulator community portal and multiplayer infrastructure project.
 
@@ -6,7 +6,7 @@ Independent American Truck Simulator community portal and multiplayer infrastruc
 - Website foundation: in progress
 - Google Sheets registration backend: starter included
 - Multiplayer server: not deployed
-- 128-player capacity: target only; not yet verified
+- Official SCS Convoy server capacity: up to 8 players per session; higher capacity is not supported by the standard official server
 
 ## Publish the website
 In repository Settings → Pages, select Deploy from a branch, branch `main`, folder `/(root)`. The homepage is `index.html`.
