@@ -122,3 +122,5 @@ header .brand .site-logo{display:block!important;width:200px!important;height:66
 .profile-detail .profile-active{color:#59e0a0}
 .profile-panel>.button{margin-top:22px;min-width:180px}
 @media(max-width:600px){.auth-wrap{padding:45px 5vw 65px}.auth-panel{padding:24px 19px}.auth-links{flex-direction:column}}
+/* Keep empty authentication feedback elements from leaving blank space. */
+.auth-status:empty{display:none}
