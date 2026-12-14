@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d14">
+<title>Convoy Requests — ATCN</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="convoy.css"><script src="firebase-config.js"></script>
+</head>
+<body data-auth-page="convoys">
+<div class="construction-banner"><span class="hazard-icon">!</span><strong>ATCN NETWORK</strong><span class="construction-divider">///</span><span class="construction-copy">AMERICAN TRUCK CONVOY NETWORK</span><span class="hazard-icon">!</span></div>
+<header><a class="brand" href="index.html"><img class="site-logo" src="assets/atcn-logo.svg" alt="ATCN"></a><button id="menu" aria-label="Open navigation">☰</button><nav id="nav"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="downloads.html">DOWNLOADS</a><a href="profile.html">DRIVER DASHBOARD</a><a href="convoy-requests.html">CONVOY REQUESTS</a></nav><a class="outline" href="profile.html">MY DASHBOARD ↗</a></header>
+<main>
+<section class="page-hero auth-hero"><div class="eyebrow">ATCN MEMBER AREA / COMMUNITY EVENTS</div><h1>REQUEST A<br><em>CONVOY.</em></h1><p>Have an event idea? Send a convoy proposal to ATCN staff. Your request will be reviewed before anything is announced as an official event.</p></section>
+<section class="convoy-wrap">
+<div class="convoy-intro"><div><div class="kicker">COMMUNITY EVENT PROPOSAL</div><h2>PROPOSE YOUR NEXT ROUTE.</h2><p>Submit the details below. You can track your request here, while ATCN administrators can review and update its status.</p></div><div class="convoy-status"> <i></i> REQUESTS REQUIRE STAFF APPROVAL</div></div>
+<div class="convoy-layout">
+<article class="convoy-panel">
+<div class="panel-heading"><span class="kicker">NEW CONVOY REQUEST</span><span class="driver-tag">MEMBER SUBMISSION</span></div>
+<form id="convoy-request-form">
+<label>CONVOY / EVENT NAME<input name="eventName" maxlength="90" required placeholder="e.g. ATCN Weekend Freight Run"></label>
+<div class="convoy-fields"><label>PROPOSED DATE<input name="proposedDate" type="date" required></label><label>START TIME (UTC)<input name="startTime" type="time" required></label></div>
+<div class="convoy-fields"><label>START LOCATION<input name="startLocation" maxlength="100" required placeholder="City / Garage"></label><label>DESTINATION<input name="destination" maxlength="100" required placeholder="City / Garage"></label></div>
+<div class="convoy-fields"><label>ESTIMATED DURATION<input name="duration" maxlength="40" placeholder="e.g. 90 minutes"></label><label>EXPECTED DRIVERS<input name="expectedDrivers" type="number" min="1" max="128" value="8" required></label></div>
+<label>ROUTE / EVENT DETAILS<textarea name="description" maxlength="1200" rows="5" required placeholder="Describe the route, convoy style, required DLCs or other event details…"></textarea></label>
+<button class="button" type="submit">SUBMIT CONVOY REQUEST ↗</button><p id="convoy-form-status" class="convoy-message" role="status" aria-live="polite">Sign in to submit a convoy request.</p>
+</form>
+</article>
+<aside class="convoy-panel request-list-panel"><div class="panel-heading"><span class="kicker">REQUEST TRACKER</span><span id="request-count" class="driver-tag">0 REQUESTS</span></div><div id="request-list" class="request-list"><p class="muted">Sign in to view your submissions.</p></div></aside>
+</div>
+<section id="admin-review" class="convoy-panel admin-review" hidden><div class="panel-heading"><span class="kicker">ADMINISTRATION / REQUEST REVIEW</span><span class="driver-tag admin-tag">ADMIN ACCESS</span></div><p class="muted">Review community proposals and update their status. Only accounts with the server-issued Firebase admin claim can access this panel.</p><div id="admin-request-list" class="request-list"></div></section>
+</section>
+</main>
+<footer><b>ATCN<span>//</span> AMERICAN TRUCK CONVOY NETWORK</b><small>INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SCS SOFTWARE</small><div class="footer-links"><a href="about.html">ABOUT</a><a href="profile.html">DRIVER DASHBOARD</a><a href="index.html">HOME</a></div></footer>
+<script src="app.js"></script><script type="module" src="auth.js"></script>
+</body></html>
