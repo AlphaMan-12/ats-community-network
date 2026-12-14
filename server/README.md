@@ -1,58 +1,68 @@
 # ATS Multiplayer Server Workstream
 
-**Status: NOT DEPLOYED.** The ATCN website and the ATS dedicated server are separate services. The target session size is 128 players, pending real server/client validation.
+**Target capacity: 128 players.** ATS Convoy has supported larger sessions since game version 1.50, but every client that needs to discover/join the session must enable the larger convoy size. Large sessions remain experimental and should be load-tested.
 
-## Confirmed SCS Convoy architecture
+## Required 128-player configuration
 
-SCS provides a free American Truck Simulator Dedicated Server tool (Steam app ID **2239530**). It runs separately from the game client and, unlike a player-hosted convoy, a dedicated session can remain running with zero players online. SCS's published dedicated-server example shows `max_players: 8`, but community guides document an experimental larger-Convoy setup using matching server and client configuration. ATCN targets 128 players; this is not an SCS-supported guarantee and must be validated against the installed ATS version.
+The 128-player setup requires matching values on the dedicated server and on every driver's ATS client.
+
+### Dedicated server
+
+1. Stop the ATS Dedicated Server process completely.
+2. In the server's active home folder, open `config_ds.cfg` and set:
+   ```cfg
+   uset g_max_convoy_size "128"
+   ```
+   Add the line if it does not exist.
+3. Open the active `server_config.sii` and set:
+   ```sii
+   max_players: 128
+   ```
+4. Save both files and restart the dedicated server.
+5. Check the server console at startup. It should report a maximum of 128 players. If it still reports 8, the server is reading a different configuration location or the installed build is not accepting the value; do not assume the change applied.
+
+The template at `server/server_config.template.sii` now uses `max_players: 128`. It is a reference only; do not overwrite the live server config blindly. Preserve its generated structure, lobby details, ports, token and moderator entries.
+
+### Every driver (including the admin)
+
+Close ATS before editing:
+- File: `Documents\American Truck Simulator\config.cfg`
+- Setting:
+  ```cfg
+  uset g_max_convoy_size "128"
+  ```
+
+The ATCN Windows driver client currently changes this player-side `config.cfg` setting only. It does **not** change the dedicated server's `config_ds.cfg` or `server_config.sii`; those are host-side settings and will be managed by the separate admin application/host agent.
+
+## Confirming the live capacity
+
+After restarting, read the dedicated server startup log/console line:
+`[MP] Maximum number of players: 128`
+
+A lobby displaying 8 means the live server configuration has not yet taken effect. Check that the process was stopped before editing, verify the exact active files, and restart. Also confirm every driver has changed their own client config to 128, otherwise larger sessions may not appear in their Convoy browser.
+
+## Important compatibility note
+
+SCS forum instructions state that since ATS/ETS2 version 1.50 the game can discover Convoy sessions up to 128 when the client setting is raised. Larger player counts are experimental; they can increase desynchronization, CPU and network load. Test with a small group first, then increase attendance in stages. Never claim 128 simultaneous players are proven until a real 128-slot session has been verified.
+
+## Dedicated server basics
+
+- SCS Dedicated Server Steam app ID: **2239530**.
+- Keep the server process running while the session is available.
+- Keep the Steam server logon token, lobby password and private moderator details out of GitHub.
+- Standard example ports are 27015/27016; verify the actual generated server config and Windows Firewall/router rules.
+- The exported `server_packages.sii` and matching `server_packages.dat` must be placed together in the server's active home folder.
 
 Official references:
-- SCS dedicated-server documentation: https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server
-- SCS announcement explaining persistent dedicated sessions: https://blog.scssoft.com/2022/12/convoy-dedicated-servers-support.html
+- [SCS Dedicated Server documentation](https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server)
+- [SCS forum: instructions to discover 128-player servers](https://forum.scssoft.com/viewtopic.php?p=1940611)
 
-## ATCN configuration template
+## Admin application and host operations
 
-A conservative SCS-format starting template is available at `server/server_config.template.sii`. After the dedicated server has been installed and launched once, stop it and compare its generated `server_config.sii` with this template. Preserve the generated file's structure and use the template only as a reference when setting the lobby name and default options. The template uses the documented 8-player limit, default example ports 27015/27016, no password, no Steam logon token, and no moderators. Set a password and private Steam token on the host before any public session; never commit those values to GitHub.
+The admin application is a separate Windows program, not the public driver client. It must require Firebase sign-in and a server-verified `admin: true` custom claim before showing or executing admin controls. The host agent runs on the PC hosting the dedicated server and performs only explicitly authorized local operations. No Steam token, server password, Discord webhook, or privileged credential may be stored in this public repository or browser code.
 
-The exported `server_packages.sii` and matching `server_packages.dat` must be placed together in the server's active home folder. With the default Windows home path, this is normally `Documents\American Truck Simulator\`. The files pasted into chat have not been byte-validated or installed on the host.
-
-## How drivers join
-
-1. Launch ATS and open **Convoys**.
-2. Search for the ATCN lobby name, or use the dedicated server's search ID.
-3. Confirm the required ATS version and server package compatibility.
-4. Join using the published password policy, if one is configured.
-
-A Steam game-server logon token can provide a persistent server ID. Never publish that token in this repository or in website JavaScript.
-
-## Player capacity
-
-SCS's published dedicated-server configuration documents a maximum of 8 players. ATCN's initial configuration therefore uses 8. Do not set or advertise 128 players on the standard dedicated server based on an unverified client-side configuration tweak. Any future larger-capacity experiment must be separately validated against the installed server build and real clients before being described as supported.
-
-## Requirements before the first public session
-
-1. Install the ATS Dedicated Server (Steam app ID 2239530) using Steam or SteamCMD.
-2. Run it once to generate its configuration.
-3. In ATS, enable the game console and run `export_server_packages`; copy the generated `server_packages.sii` and `server_packages.dat` to the server's home directory.
-4. Configure lobby name, description, ports, password policy and trusted moderator Steam IDs.
-5. Set up a persistent Steam game-server token privately.
-6. Test direct search and public session discovery from a network outside the host.
-7. Add process supervision, restart-on-crash, log rotation, backups and patch/update checks.
-8. Connect a separate health monitor to the website's status display only after it can reliably verify the real server.
-
-SCS documentation notes that the server requires the exported package files, and that public listing requires a public IP or port forwarding. Direct search can work behind NAT, but it does not eliminate the need for a reachable host.
-
-## 24/7 availability
-
-A dedicated server stays available only while its host machine and network remain online. A GitHub Pages website cannot run the game process. Free cloud services commonly sleep, impose resource limits, or prohibit persistent game-server workloads; do not assume a free tier can guarantee 24/7 uptime. The hosting provider must explicitly allow game servers and provide stable inbound networking.
-
-## Capacity roadmap
-
-- Phase 1: private technical test with a small group.
-- Phase 2: private test of the 128-player target, starting with a small number of clients.
-- Phase 3: measure CPU, memory, network quality and stability.
-- Phase 4: scale up in controlled groups and publish only the highest capacity that passes repeatable tests. Do not modify ATS game binaries.
+The website Admin Control Center and the private admin Windows application will use the same authenticated operations backend. Until the host agent is installed and connected, chat, console and server actions must remain visibly disconnected rather than simulated.
 
 ## Security
 
-Keep Steam tokens, server passwords, admin credentials and any private keys out of GitHub and all public frontend files. Use environment variables or a private host-side configuration file.
+Never commit Steam tokens, server passwords, Firebase service-account keys, Discord webhooks, or other secrets. Keep private operational configuration on the host machine or in server-side secret storage.
