@@ -1,0 +1,29 @@
+body[data-auth-page="convoys"] main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.convoy-wrap{width:min(100% - 40px,1280px);margin:0 auto;padding:54px 0 84px}
+.convoy-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}
+.convoy-intro h2{font-size:clamp(22px,3vw,34px);margin:12px 0}
+.convoy-intro p,.muted{color:#9aafbd;line-height:1.7;font-size:13px}
+.convoy-status{border:1px solid #5b492c;color:#e5bb70;padding:12px 15px;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.convoy-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e5bb70;margin-right:9px}
+.convoy-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start}
+.convoy-panel{background:linear-gradient(145deg,#101d29,#0a131d);border:1px solid #203747;padding:24px;min-width:0}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+#convoy-request-form{display:grid;gap:15px}
+#convoy-request-form label{display:flex;flex-direction:column;gap:7px;color:#a9bdc9;font-size:10px;letter-spacing:1.1px}
+#convoy-request-form input,#convoy-request-form textarea{width:100%;padding:12px 13px;border:1px solid #294354;border-radius:2px;background:#07111a;color:#f1f7fa;font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
+#convoy-request-form input:focus,#convoy-request-form textarea:focus{outline:1px solid #19c9e8;border-color:#19c9e8}
+.convoy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.convoy-message{font-size:12px;color:#9aafbd;line-height:1.6;margin:0}
+.request-list{display:grid;gap:12px}
+.request-item{border:1px solid #203747;background:#08131d;padding:15px}
+.request-item h3{font-size:14px;margin:0 0 8px;color:#eef7fb}
+.request-meta{font-size:10px;color:#8da5b4;line-height:1.8}
+.request-description{font-size:12px;color:#b4c4ce;line-height:1.6;white-space:pre-wrap;margin:10px 0}
+.request-status{display:inline-block;margin-top:9px;padding:5px 8px;border:1px solid #315064;color:#a9d8e5;font-size:9px;letter-spacing:1px}
+.request-status.approved{border-color:#28664c;color:#6ee0a9}.request-status.declined{border-color:#74404a;color:#ff9ca5}
+.request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.request-actions button{background:#0d2634;border:1px solid #286075;color:#dffaff;padding:8px 11px;font-size:10px;cursor:pointer}
+.request-actions button.reject{border-color:#74404a;color:#ffb0b6}
+.admin-review{margin-top:20px}.admin-tag{border-color:#28664c;color:#6ee0a9}
+@media(max-width:800px){.convoy-layout{grid-template-columns:1fr}.convoy-intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.convoy-wrap{width:calc(100% - 32px);padding:36px 0 56px}.convoy-panel{padding:18px}.convoy-fields{grid-template-columns:1fr}.convoy-status{white-space:normal}}
