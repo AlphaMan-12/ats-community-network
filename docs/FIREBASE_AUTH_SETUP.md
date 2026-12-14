@@ -42,3 +42,25 @@ Official docs:
 ## Not included yet
 
 There is no admin-role management, user directory, moderation dashboard, custom backend, or Windows client login in this first phase. Those require a separate security design; do not store privileged roles in public client-side configuration or trust role values submitted by a browser.
+
+
+## Member database (Firestore)
+
+After sign-in, the website now attempts to create or update a private member record at `members/{Firebase Auth UID}`. It stores the driver's display name, email, photo URL, sign-in provider IDs, creation timestamp, and last-seen timestamp. It never stores passwords or client-editable roles.
+
+### Enable Firestore
+
+1. Open [Firebase Console](https://console.firebase.google.com/) and select project `atcn-36a35`.
+2. Open **Build → Firestore Database → Create database**.
+3. Choose **Start in production mode**. Select a nearby location carefully; the database location cannot be changed later.
+4. After creation, open the **Rules** tab.
+5. Copy the complete contents of repository file `firestore.rules` into the Rules editor and click **Publish**.
+6. Wait for GitHub Pages to publish, then sign in again and check the Driver Dashboard for the database sync confirmation.
+
+Each signed-in user can read and update only their own member document. The rules deny public access, prevent deletion, and prevent browser clients from adding privileged roles. Do not switch to test mode or enable public reads.
+
+If Firestore or its rules are not configured, authentication continues to work and the dashboard displays a setup warning.
+
+### Current scope
+
+This is the private member-directory foundation only. It does not yet provide a public member list, admin console, account suspension, convoy registration, driver statistics, or Windows-client linking. Those features need server-enforced authorization; never trust a role submitted by a browser client.
