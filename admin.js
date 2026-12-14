@@ -17,13 +17,13 @@ else{
     if(token.claims.admin!==true){showError("ACCESS DENIED — this account does not have the server-issued ATCN administrator claim. Sign in with the authorised administrator account.");await signOut(auth);return;}
     document.getElementById("admin-identity").textContent=(user.displayName||"ATCN Administrator")+" · "+(user.email||"");
     content.hidden=false;
-    startLiveData(db);
+    startLiveData(db,user.uid);
    }catch(e){showError("Administrator verification failed: "+(e.code||e.message));}
   });
   document.getElementById("admin-signout").addEventListener("click",async()=>{await signOut(auth);location.href="login.html";});
  }
 }
-function startLiveData(db){
+function startLiveData(db,adminUid){
  const members=[],requests=[],events=[];
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=v=>{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleDateString():"—";};
@@ -44,7 +44,7 @@ function startLiveData(db){
  const search=document.getElementById("member-search");search.addEventListener("input",()=>renderMembers(members));
  document.getElementById("admin-event-form").addEventListener("submit",async ev=>{
   ev.preventDefault();const form=ev.currentTarget,button=form.querySelector('button[type="submit"]'),status=document.getElementById("event-form-status");
-  const data=Object.fromEntries(new FormData(form));data.capacity=Number(data.capacity);data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;
+  const data=Object.fromEntries(new FormData(form));data.capacity=Number(data.capacity);data.createdAt=serverTimestamp();data.createdBy=adminUid;
   button.disabled=true;button.textContent="SAVING…";
   try{await addDoc(collection(db,"convoys"),data);form.reset();status.textContent="Convoy schedule saved."; }
   catch(e){status.textContent="Could not save event: "+(e.code||e.message);}
