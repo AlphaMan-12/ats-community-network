@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validMemberShape() {
+      return request.resource.data.keys().hasOnly([
+        'displayName', 'email', 'photoURL', 'providerIds', 'createdAt', 'lastSeenAt'
+      ])
+      && request.resource.data.displayName is string
+      && request.resource.data.displayName.size() <= 100
+      && request.resource.data.email is string
+      && request.resource.data.email == request.auth.token.email
+      && request.resource.data.photoURL is string
+      && request.resource.data.photoURL.size() <= 2048
+      && request.resource.data.providerIds is list
+      && request.resource.data.providerIds.size() <= 5
+      && request.resource.data.lastSeenAt == request.time;
+    }
+
+    match /members/{uid} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid)
+        && validMemberShape()
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedInAs(uid)
+        && validMemberShape()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'email', 'photoURL', 'providerIds', 'lastSeenAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
