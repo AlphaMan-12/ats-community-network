@@ -36,6 +36,7 @@ const syncMemberProfile = async user => {
   const providerIds = (user.providerData || []).map(item => item.providerId);
   const profileData = {
     displayName: user.displayName || "ATCN Driver",
+    callsign: user.displayName || "ATCN Driver",
     email: user.email || "",
     photoURL: user.photoURL || "",
     providerIds,
@@ -44,6 +45,7 @@ const syncMemberProfile = async user => {
   try {
     const existing = await getDoc(memberRef);
     if (!existing.exists()) profileData.createdAt = serverTimestamp();
+    else profileData.callsign = existing.data().callsign || profileData.callsign;
     await setDoc(memberRef, profileData, { merge: true });
     if (status) {
       status.textContent = "Member profile synced to ATCN database.";
@@ -166,6 +168,47 @@ if (auth) {
     google.disabled = true;
     try { await signInWithPopup(auth, provider); go("profile.html"); }
     catch (error) { message(friendlyError(error), "error"); google.disabled = false; }
+  });
+
+  const profileForm = document.getElementById("profile-edit-form");
+  if (profileForm) profileForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const user = auth.currentUser;
+    if (!user || !db) {
+      message("Your account or member database is not ready. Please refresh and try again.", "error");
+      return;
+    }
+    const data = new FormData(profileForm);
+    const displayName = String(data.get("displayName") || "").trim();
+    const callsign = String(data.get("callsign") || "").trim();
+    if (!displayName || displayName.length > 100 || !callsign || callsign.length > 32) {
+      message("Enter a display name (up to 100 characters) and callsign (up to 32 characters).", "error");
+      return;
+    }
+    const saveButton = profileForm.querySelector('button[type="submit"]');
+    if (saveButton) { saveButton.disabled = true; saveButton.textContent = "SAVING…"; }
+    try {
+      await setDoc(doc(db, "members", user.uid), {
+        displayName,
+        callsign,
+        lastSeenAt: serverTimestamp()
+      }, { merge: true });
+      await updateProfile(user, { displayName });
+      const name = document.getElementById("profile-name");
+      const welcome = document.getElementById("welcome-name");
+      const avatar = document.getElementById("profile-avatar");
+      const callsignDisplay = document.getElementById("profile-callsign");
+      if (name) name.textContent = displayName;
+      if (welcome) welcome.textContent = displayName.split(/\\s+/)[0].toUpperCase();
+      if (avatar) avatar.textContent = displayName.trim().charAt(0).toUpperCase();
+      if (callsignDisplay) callsignDisplay.textContent = callsign;
+      message("Driver profile updated successfully.", "success");
+    } catch (error) {
+      console.error("ATCN profile update failed:", error);
+      message("Profile update failed — " + (error.code || error.message || "Unknown error"), "error");
+    } finally {
+      if (saveButton) { saveButton.disabled = false; saveButton.textContent = "SAVE PROFILE"; }
+    }
   });
 
   const logout = document.getElementById("sign-out");
