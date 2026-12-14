@@ -77,3 +77,89 @@ body[data-auth-page="admin"] footer{width:100%;padding:35px max(24px,calc((100% 
 @media(max-width:1050px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.integration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-main{width:calc(100% - 48px)}}
 @media(max-width:750px){body[data-auth-page="admin"] header{top:64px;min-height:70px;padding:0 5vw}body[data-auth-page="admin"] header nav{top:70px;left:0;right:0;align-items:stretch;gap:16px}.admin-main{width:calc(100% - 36px);padding-bottom:60px}.admin-hero,.section-head,.site-management{align-items:flex-start;flex-direction:column}.admin-hero{padding:48px 0 34px}.admin-live{white-space:normal}.admin-grid,.integration-grid{grid-template-columns:minmax(0,1fr)}.admin-search{width:100%;min-width:0}.section-head{gap:12px}.section-head h2{font-size:23px}.site-management .button{max-width:100%;white-space:normal}.admin-section{padding:28px 0}}
 @media(max-width:520px){.metric-grid{grid-template-columns:minmax(0,1fr)}.metric{padding:16px}.metric strong{font-size:30px}.form-pair{grid-template-columns:minmax(0,1fr)}.admin-panel,.integration-card{padding:16px}.bar-chart{gap:6px}.admin-hero h1{font-size:clamp(44px,14vw,64px);letter-spacing:-2.5px}body[data-auth-page="admin"] footer{padding:28px 18px}}
+
+
+/* HARD ISOLATION: prevent public-site layout rules from pinning the admin app to the left. */
+body[data-auth-page="admin"] main.admin-main{
+  display:block!important;
+  width:min(calc(100% - 48px),1440px)!important;
+  max-width:1440px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:0 0 90px!important;
+  float:none!important;
+  position:relative!important;
+  inset:auto!important;
+}
+body[data-auth-page="admin"] .admin-main,
+body[data-auth-page="admin"] #admin-content{
+  text-align:initial!important;
+}
+body[data-auth-page="admin"] .admin-hero{
+  width:100%!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .admin-hero>div:first-child{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  width:min(100%,900px)!important;
+}
+body[data-auth-page="admin"] .admin-hero h1,
+body[data-auth-page="admin"] .admin-hero p{
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .admin-section{
+  width:100%!important;
+  margin-inline:auto!important;
+}
+body[data-auth-page="admin"] .section-head{
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+  flex-wrap:wrap!important;
+}
+body[data-auth-page="admin"] .section-head>div{
+  width:100%!important;
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .section-head h2,
+body[data-auth-page="admin"] .panel-head h3,
+body[data-auth-page="admin"] .integration-card h3{
+  width:100%!important;
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .panel-head{
+  justify-content:center!important;
+  text-align:center!important;
+  flex-wrap:wrap!important;
+}
+body[data-auth-page="admin"] .panel-head>div{
+  width:100%!important;
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .metric{
+  text-align:center!important;
+  align-items:center!important;
+}
+body[data-auth-page="admin"] .integration-card{
+  text-align:center!important;
+}
+body[data-auth-page="admin"] .integration-card .state-pill{
+  align-self:center!important;
+}
+body[data-auth-page="admin"] .admin-grid,
+body[data-auth-page="admin"] .metric-grid,
+body[data-auth-page="admin"] .integration-grid,
+body[data-auth-page="admin"] .table-wrap,
+body[data-auth-page="admin"] .admin-list{
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:750px){
+  body[data-auth-page="admin"] main.admin-main{width:calc(100% - 36px)!important;padding-bottom:60px!important}
+  body[data-auth-page="admin"] .section-head{align-items:center!important}
+}
