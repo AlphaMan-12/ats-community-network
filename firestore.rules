@@ -4,7 +4,9 @@ service cloud.firestore {
     function signedInAs(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
-
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
     function validMemberShape() {
       return request.resource.data.keys().hasOnly([
         'displayName', 'callsign', 'email', 'photoURL', 'providerIds', 'createdAt', 'lastSeenAt'
@@ -21,21 +23,54 @@ service cloud.firestore {
       && request.resource.data.providerIds.size() <= 5
       && request.resource.data.lastSeenAt == request.time;
     }
-
     match /members/{uid} {
-      allow read: if signedInAs(uid);
-      allow create: if signedInAs(uid)
-        && validMemberShape()
+      allow read: if signedInAs(uid) || isAdmin();
+      allow create: if signedInAs(uid) && validMemberShape()
         && request.resource.data.createdAt == request.time;
-      allow update: if signedInAs(uid)
-        && validMemberShape()
+      allow update: if signedInAs(uid) && validMemberShape()
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'displayName', 'callsign', 'email', 'photoURL', 'providerIds', 'lastSeenAt'
         ]);
       allow delete: if false;
     }
-
+    match /convoyRequests/{requestId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'eventName','proposedDate','startTime','startLocation','destination',
+          'duration','expectedDrivers','description','requesterUid','requesterName',
+          'requesterEmail','status','createdAt'
+        ])
+        && request.resource.data.eventName is string
+        && request.resource.data.eventName.size() > 0
+        && request.resource.data.eventName.size() <= 90
+        && request.resource.data.proposedDate is string
+        && request.resource.data.startTime is string
+        && request.resource.data.startLocation is string
+        && request.resource.data.startLocation.size() <= 100
+        && request.resource.data.destination is string
+        && request.resource.data.destination.size() <= 100
+        && request.resource.data.duration is string
+        && request.resource.data.duration.size() <= 40
+        && request.resource.data.expectedDrivers is int
+        && request.resource.data.expectedDrivers >= 1
+        && request.resource.data.expectedDrivers <= 128
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 1200
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.requesterName is string
+        && request.resource.data.requesterName.size() <= 100
+        && request.resource.data.requesterEmail == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin() || (request.auth != null && resource.data.requesterUid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','staffNote'])
+        && request.resource.data.status in ['pending','approved','declined']
+        && (!('staffNote' in request.resource.data) || (request.resource.data.staffNote is string && request.resource.data.staffNote.size() <= 500));
+      allow delete: if isAdmin();
+    }
     match /{document=**} {
       allow read, write: if false;
     }
