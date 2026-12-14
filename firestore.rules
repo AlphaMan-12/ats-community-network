@@ -7,10 +7,12 @@ service cloud.firestore {
 
     function validMemberShape() {
       return request.resource.data.keys().hasOnly([
-        'displayName', 'email', 'photoURL', 'providerIds', 'createdAt', 'lastSeenAt'
+        'displayName', 'callsign', 'email', 'photoURL', 'providerIds', 'createdAt', 'lastSeenAt'
       ])
       && request.resource.data.displayName is string
       && request.resource.data.displayName.size() <= 100
+      && request.resource.data.callsign is string
+      && request.resource.data.callsign.size() <= 32
       && request.resource.data.email is string
       && request.resource.data.email == request.auth.token.email
       && request.resource.data.photoURL is string
@@ -29,7 +31,7 @@ service cloud.firestore {
         && validMemberShape()
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'displayName', 'email', 'photoURL', 'providerIds', 'lastSeenAt'
+          'displayName', 'callsign', 'email', 'photoURL', 'providerIds', 'lastSeenAt'
         ]);
       allow delete: if false;
     }
