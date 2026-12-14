@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d14"><title>Admin Control Center — ATCN</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><script src="firebase-config.js"></script></head>
+<body data-auth-page="admin">
+<div class="construction-banner"><span class="hazard-icon">!</span><strong>ATCN ADMIN</strong><span class="construction-divider">///</span><span class="construction-copy">PRIVATE OPERATIONS CONTROL CENTER</span><span class="hazard-icon">!</span></div>
+<header><a class="brand" href="index.html"><img class="site-logo" src="assets/atcn-logo.svg" alt="ATCN"></a><button id="menu" aria-label="Open navigation">☰</button><nav id="nav"><a href="profile.html">DRIVER DASHBOARD</a><a href="convoy-requests.html">CONVOY REQUESTS</a><a href="index.html">PUBLIC WEBSITE</a></nav><button id="admin-signout" class="outline">SIGN OUT ↗</button></header>
+<main class="admin-main">
+<section class="admin-hero"><div><div class="eyebrow">ATCN / ADMINISTRATOR ACCESS</div><h1>CONTROL<br><em>CENTER.</em></h1><p id="admin-identity">Verifying administrator credentials…</p></div><div class="admin-live"><i></i><span>FIRESTORE LIVE CONNECTION</span></div></section>
+<div id="admin-error" class="admin-error" hidden></div>
+<div id="admin-content" hidden>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">NETWORK OVERVIEW / LIVE</div><h2>COMMUNITY ANALYTICS</h2></div><span class="live-label">● LIVE UPDATES</span></div>
+<div class="metric-grid">
+<article class="metric"><span>REGISTERED MEMBER PROFILES</span><strong id="metric-members">—</strong><small>Firestore member records</small></article>
+<article class="metric"><span>NEW MEMBERS · 30 DAYS</span><strong id="metric-new">—</strong><small>Based on member creation dates</small></article>
+<article class="metric"><span>PENDING CONVOY REQUESTS</span><strong id="metric-pending">—</strong><small>Awaiting staff review</small></article>
+<article class="metric"><span>SCHEDULED CONVOYS</span><strong id="metric-events">—</strong><small>Events in ATCN schedule</small></article>
+</div>
+<div class="admin-grid">
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">REGISTRATION ACTIVITY</span><h3>NEW MEMBER PROFILES</h3></div><span class="subtle">LAST 6 MONTHS</span></div><div id="registration-chart" class="bar-chart"><p class="subtle">Waiting for member data…</p></div></article>
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">ATS DEDICATED SERVER</span><h3>LIVE PLAYER STATUS</h3></div><span class="state-pill warning">NOT CONNECTED</span></div><div class="server-placeholder"><strong id="server-player-count">— / 8</strong><span>ONLINE PLAYERS</span><p>Live players, server health and session details need a secure ATS server-query bridge. This panel will not invent player counts.</p></div></article>
+</div>
+</section>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">MEMBER DIRECTORY / LIVE</div><h2>DRIVER REGISTRATIONS</h2></div><input id="member-search" class="admin-search" placeholder="Search name, email or callsign…"></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>DRIVER</th><th>EMAIL</th><th>CALLSIGN</th><th>MEMBER SINCE</th><th>LAST SEEN</th></tr></thead><tbody id="member-rows"><tr><td colspan="5">Loading member profiles…</td></tr></tbody></table></div></section>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">EVENT OPERATIONS</div><h2>SCHEDULE A CONVOY</h2></div></div>
+<div class="admin-grid">
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">NEW OFFICIAL EVENT</span><h3>CREATE CONVOY SCHEDULE</h3></div></div>
+<form id="admin-event-form" class="admin-form">
+<label>EVENT NAME<input name="title" maxlength="90" required placeholder="ATCN Community Convoy"></label>
+<div class="form-pair"><label>DATE<input name="date" type="date" required></label><label>START TIME (UTC)<input name="time" type="time" required></label></div>
+<div class="form-pair"><label>START LOCATION<input name="startLocation" maxlength="100" required></label><label>DESTINATION<input name="destination" maxlength="100" required></label></div>
+<div class="form-pair"><label>MAX DRIVERS<input name="capacity" type="number" min="1" max="128" value="8" required></label><label>STATUS<select name="status"><option value="scheduled">Scheduled</option><option value="draft">Draft</option></select></label></div>
+<label>EVENT BRIEFING<textarea name="description" maxlength="1500" rows="4" placeholder="Route details, DLC requirements, rules and briefing…"></textarea></label>
+<button class="button" type="submit">SAVE CONVOY EVENT ↗</button><p id="event-form-status" class="form-status" role="status"></p>
+</form></article>
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">EVENT CALENDAR</span><h3>UPCOMING / DRAFT EVENTS</h3></div></div><div id="admin-event-list" class="admin-list"><p class="subtle">Loading events…</p></div></article>
+</div></section>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">COMMUNITY PROPOSALS</div><h2>CONVOY REQUEST REVIEW</h2></div><a class="text-link" href="convoy-requests.html">OPEN REQUEST PAGE ↗</a></div><div id="admin-request-list" class="admin-list"><p class="subtle">Loading requests…</p></div></section>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">OPERATIONS TOOLS / INTEGRATION STATUS</div><h2>SERVER & COMMUNITY COMMANDS</h2></div></div>
+<div class="integration-grid">
+<article class="integration-card"><span class="state-pill warning">BRIDGE REQUIRED</span><h3>IN-GAME CHAT</h3><p>Compose and send messages to players in the ATS session once the server-side chat bridge is installed and authenticated.</p><textarea id="game-chat-message" rows="3" maxlength="400" placeholder="Message to convoy drivers…" disabled></textarea><button class="button ghost" disabled>SEND IN-GAME MESSAGE</button></article>
+<article class="integration-card"><span class="state-pill warning">CONSOLE AGENT REQUIRED</span><h3>SERVER CONSOLE</h3><p>Remote console commands require a trusted host-side agent. A static website cannot safely control the dedicated server process.</p><input placeholder="Server command…" disabled><button class="button ghost" disabled>SEND COMMAND</button></article>
+<article class="integration-card"><span class="state-pill warning">DISCORD WEBHOOK REQUIRED</span><h3>DISCORD ANNOUNCEMENTS</h3><p>Send event announcements from this dashboard after a Discord webhook or bot is configured on a secure backend. Tokens will never be stored in browser code.</p><textarea id="discord-message" rows="3" maxlength="1800" placeholder="Announcement for the ATCN Discord…" disabled></textarea><button class="button ghost" disabled>SEND DISCORD MESSAGE</button></article>
+</div></section>
+<section class="admin-section"><div class="section-head"><div><div class="kicker">SITE MANAGEMENT</div><h2>WEBSITE BRAND & CONTENT</h2></div><a class="text-link" href="index.html">VIEW PUBLIC SITE ↗</a></div><div class="admin-panel site-management"><p>Public logo, hero banner, construction notice, navigation and page copy are maintained in the GitHub repository. The next branding update will replace the current logo and hero artwork consistently across the site. New graphic assets and copy will be published only after they are ready.</p><a class="button ghost" href="https://github.com/AlphaMan-12/ats-community-network">OPEN ATCN WEBSITE SOURCE ↗</a></div></section>
+</div>
+</main>
+<footer><b>ATCN<span>//</span> PRIVATE ADMIN CONTROL CENTER</b><small>RESTRICTED TO SERVER-ISSUED ADMINISTRATOR CLAIMS</small></footer>
+<script src="app.js"></script><script type="module" src="admin.js"></script>
+</body></html>
