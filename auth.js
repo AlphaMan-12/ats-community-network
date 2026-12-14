@@ -46,6 +46,14 @@ const syncMemberProfile = async user => {
     const existing = await getDoc(memberRef);
     if (!existing.exists()) profileData.createdAt = serverTimestamp();
     else profileData.callsign = existing.data().callsign || profileData.callsign;
+    const callsignDisplay = document.getElementById("profile-callsign");
+    const memberIdDisplay = document.getElementById("member-id");
+    const displayNameInput = document.getElementById("edit-display-name");
+    const callsignInput = document.getElementById("edit-callsign");
+    if (callsignDisplay) callsignDisplay.textContent = profileData.callsign;
+    if (memberIdDisplay) memberIdDisplay.textContent = user.uid.slice(0, 8).toUpperCase();
+    if (displayNameInput) displayNameInput.value = profileData.displayName;
+    if (callsignInput) callsignInput.value = profileData.callsign;
     await setDoc(memberRef, profileData, { merge: true });
     if (status) {
       status.textContent = "Member profile synced to ATCN database.";
