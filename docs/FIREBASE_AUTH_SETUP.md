@@ -64,3 +64,14 @@ If Firestore or its rules are not configured, authentication continues to work a
 ### Current scope
 
 This is the private member-directory foundation only. It does not yet provide a public member list, admin console, account suspension, convoy registration, driver statistics, or Windows-client linking. Those features need server-enforced authorization; never trust a role submitted by a browser client.
+
+
+### Driver profile fields
+
+The private `members/{uid}` document now includes:
+- `displayName`: driver's editable account display name.
+- `callsign`: driver's editable convoy callsign (maximum 32 characters).
+- `email`, `photoURL`, and `providerIds`: identity details from Firebase Authentication.
+- `createdAt` and `lastSeenAt`: server timestamps.
+
+Drivers can update only their own display name and callsign through the protected dashboard. Member documents remain private to their owner. Member IDs displayed in the dashboard are derived from the Firebase Authentication UID; no separate user-supplied ID is trusted. Convoy attendance, mileage, achievements, and staff roles are not yet recorded and must be added only with trusted server-side event/admin workflows.
