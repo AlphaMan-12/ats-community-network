@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { initializeFirestore,collection,query,orderBy,onSnapshot,addDoc,doc,updateDoc,serverTimestamp,limit } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeFirestore,collection,query,orderBy,onSnapshot,addDoc,doc,updateDoc,serverTimestamp,limit,setDoc,getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const cfg=window.ATCN_FIREBASE_CONFIG||{};
 const errorBox=document.getElementById("admin-error"),content=document.getElementById("admin-content");
 const showError=msg=>{errorBox.hidden=false;errorBox.textContent=msg;};
@@ -42,6 +42,19 @@ function startLiveData(db,adminUid){
  onSnapshot(query(collection(db,"convoyRequests")),snap=>{requests.splice(0,requests.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Convoy requests unavailable: "+(e.code||e.message)));
  onSnapshot(query(collection(db,"convoys")),snap=>{events.splice(0,events.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>{if(e.code!=="permission-denied")console.warn(e);});
 
+ const linksForm=document.getElementById("public-links-form");
+ if(linksForm){
+  const linksRef=doc(db,"siteSettings","publicLinks");
+  try{const existing=await getDoc(linksRef);if(existing.exists()){const saved=existing.data();for(const [key,value] of Object.entries(saved)){const field=linksForm.elements.namedItem(key);if(field&&typeof value==="string")field.value=value;}}}
+  catch(e){document.getElementById("public-links-status").textContent="Could not load saved links: "+(e.code||e.message);}
+  linksForm.addEventListener("submit",async ev=>{
+   ev.preventDefault();const status=document.getElementById("public-links-status"),button=linksForm.querySelector('button[type="submit"]'),fields=["discordInvite","donationUrl","rulesUrl","supportUrl","youtubeUrl","otherUrl"],values={};
+   for(const key of fields){const value=String(linksForm.elements.namedItem(key)?.value||"").trim();if(value){try{const u=new URL(value);if(u.protocol!=="https:")throw new Error();}catch{status.textContent="Invalid "+key+" URL. Use a complete HTTPS link.";return;}}values[key]=value;}
+   button.disabled=true;status.textContent="Saving community links…";
+   try{await setDoc(linksRef,{...values,updatedAt:serverTimestamp(),updatedBy:adminUid});status.textContent="Community links saved to ATCN settings.";}
+   catch(e){status.textContent="Could not save links: "+(e.code||e.message);}finally{button.disabled=false;}
+  });
+ }
  const queueOperation=async(type,inputId,statusId)=>{
   const field=document.getElementById(inputId);
   const status=document.getElementById(statusId);
