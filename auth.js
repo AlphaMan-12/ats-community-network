@@ -91,7 +91,7 @@ if (!configured) {
   try {
     const app = initializeApp(config);
     auth = getAuth(app);
-    db = initializeFirestore(app, { experimentalForceLongPolling: true });
+    db = initializeFirestore(app, { experimentalForceLongPolling: true }, "default");
   } catch (error) {
     message("Could not initialise the account service: " + friendlyError(error), "error");
   }
