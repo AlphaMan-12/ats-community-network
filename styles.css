@@ -191,3 +191,10 @@ header .brand .site-logo{display:block!important;width:200px!important;height:66
 @media(max-width:900px){.driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-identity,.activity-card,.quick-card{grid-column:1/-1}.driver-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dashboard-hero{padding:58px 6vw 48px;min-height:240px}.dashboard-hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-2.5px}.driver-dashboard{padding:34px 5vw 58px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.driver-grid{grid-template-columns:minmax(0,1fr);gap:12px}.driver-identity,.activity-card,.quick-card{grid-column:1}.driver-info-grid{grid-template-columns:1fr 1fr}.driver-card{min-height:0}.identity-main{gap:13px}.identity-main h3{font-size:clamp(16px,5vw,21px)}}
 @media(max-width:380px){.driver-info-grid{grid-template-columns:1fr}.driver-card-head{align-items:flex-start}.dashboard-live{white-space:normal}}
+
+/* ATCN beta brand refresh — industrial highway identity */
+:root{--cyan:#27d7ee;--line:#203747;--bg:#080d14}
+.site-logo{width:190px;height:66px;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 10px #27d7ee42);border-radius:0}
+.hero{background:linear-gradient(90deg,rgba(4,10,17,.98) 0%,rgba(5,13,21,.91) 38%,rgba(5,15,24,.58) 72%,rgba(5,15,24,.3) 100%),url("assets/atcn-hero.webp") right center/auto 100% no-repeat,#080d14}
+.construction-banner{background:repeating-linear-gradient(135deg,#f2c230 0 16px,#101318 16px 32px);border-bottom-color:#ffe15b}
+@media(max-width:750px){.site-logo{width:148px;height:54px}.hero{background:linear-gradient(90deg,rgba(4,10,17,.97),rgba(5,13,21,.78)),url("assets/atcn-hero.webp") center/cover no-repeat,#080d14}}
