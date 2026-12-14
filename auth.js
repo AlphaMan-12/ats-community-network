@@ -170,7 +170,7 @@ if (auth) {
     const avatar = document.getElementById("profile-avatar");
     if (page === "profile" || page === "convoys") {
       if (!user) { go("login.html?next=profile.html"); return; }
-      if (page === "profile") syncMemberProfile(user);
+      if (page === "profile") { syncMemberProfile(user); user.getIdTokenResult().then(token => { const adminLink = document.getElementById("admin-console-link"); if (adminLink) adminLink.hidden = token.claims.admin !== true; }).catch(() => {}); }
       if (page === "convoys") setupConvoyRequests(user);
       const displayName = user.displayName || "ATCN Driver";
       if (name) name.textContent = displayName;
