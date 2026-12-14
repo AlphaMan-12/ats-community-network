@@ -1,0 +1,82 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeFirestore,collection,query,orderBy,onSnapshot,addDoc,doc,updateDoc,serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const cfg=window.ATCN_FIREBASE_CONFIG||{};
+const errorBox=document.getElementById("admin-error"),content=document.getElementById("admin-content");
+const showError=msg=>{errorBox.hidden=false;errorBox.textContent=msg;};
+if(!cfg.apiKey||!cfg.projectId||!cfg.appId){showError("Firebase is not configured. The admin console cannot start.");}
+else{
+ let app,auth,db;
+ try{app=initializeApp(cfg);auth=getAuth(app);db=initializeFirestore(app,{experimentalForceLongPolling:true},"default");}
+ catch(e){showError("Could not initialise Firebase: "+(e.code||e.message));}
+ if(auth){
+  onAuthStateChanged(auth,async user=>{
+   if(!user){location.href="login.html?next=admin.html";return;}
+   try{
+    const token=await user.getIdTokenResult(true);
+    if(token.claims.admin!==true){showError("ACCESS DENIED — this account does not have the server-issued ATCN administrator claim. Sign in with the authorised administrator account.");await signOut(auth);return;}
+    document.getElementById("admin-identity").textContent=(user.displayName||"ATCN Administrator")+" · "+(user.email||"");
+    content.hidden=false;
+    startLiveData(db);
+   }catch(e){showError("Administrator verification failed: "+(e.code||e.message));}
+  });
+  document.getElementById("admin-signout").addEventListener("click",async()=>{await signOut(auth);location.href="login.html";});
+ }
+}
+function startLiveData(db){
+ const members=[],requests=[],events=[];
+ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=v=>{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleDateString():"—";};
+ const updateMetrics=()=>{
+  document.getElementById("metric-members").textContent=members.length;
+  const cutoff=Date.now()-30*86400000;
+  document.getElementById("metric-new").textContent=members.filter(m=>{const d=m.createdAt?.toDate?.()?.getTime();return d&&d>=cutoff;}).length;
+  document.getElementById("metric-pending").textContent=requests.filter(r=>r.status==="pending").length;
+  document.getElementById("metric-events").textContent=events.filter(e=>e.status==="scheduled").length;
+  renderChart(members);
+  renderMembers(members);
+  renderRequests(requests);
+  renderEvents(events);
+ };
+ onSnapshot(query(collection(db,"members")),snap=>{members.splice(0,members.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Member analytics unavailable: "+(e.code||e.message)));
+ onSnapshot(query(collection(db,"convoyRequests")),snap=>{requests.splice(0,requests.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Convoy requests unavailable: "+(e.code||e.message)));
+ onSnapshot(query(collection(db,"convoys")),snap=>{events.splice(0,events.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>{if(e.code!=="permission-denied")console.warn(e);});
+ const search=document.getElementById("member-search");search.addEventListener("input",()=>renderMembers(members));
+ document.getElementById("admin-event-form").addEventListener("submit",async ev=>{
+  ev.preventDefault();const form=ev.currentTarget,button=form.querySelector('button[type="submit"]'),status=document.getElementById("event-form-status");
+  const data=Object.fromEntries(new FormData(form));data.capacity=Number(data.capacity);data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;
+  button.disabled=true;button.textContent="SAVING…";
+  try{await addDoc(collection(db,"convoys"),data);form.reset();status.textContent="Convoy schedule saved."; }
+  catch(e){status.textContent="Could not save event: "+(e.code||e.message);}
+  finally{button.disabled=false;button.textContent="SAVE CONVOY EVENT ↗";}
+ });
+ function renderMembers(rows){
+  const q=search.value.trim().toLowerCase(),filtered=rows.filter(m=>[m.displayName,m.email,m.callsign].some(x=>String(x||"").toLowerCase().includes(q)));
+  const body=document.getElementById("member-rows");body.replaceChildren();
+  if(!filtered.length){body.innerHTML='<tr><td colspan="5">No member profiles match this search.</td></tr>';return;}
+  filtered.sort((a,b)=>String(a.displayName||"").localeCompare(String(b.displayName||""))).forEach(m=>{const tr=document.createElement("tr");tr.innerHTML='<td class="driver-cell">'+safe(m.displayName||"ATCN Driver")+'</td><td>'+safe(m.email||"—")+'</td><td>'+safe(m.callsign||"—")+'</td><td>'+date(m.createdAt)+'</td><td>'+date(m.lastSeenAt)+'</td>';body.append(tr);});
+ }
+ function renderChart(rows){
+  const root=document.getElementById("registration-chart"),now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({label:d.toLocaleDateString(undefined,{month:"short"}),year:d.getFullYear(),month:d.getMonth(),count:0});}
+  rows.forEach(m=>{const d=m.createdAt?.toDate?.();if(!d)return;const item=months.find(x=>x.year===d.getFullYear()&&x.month===d.getMonth());if(item)item.count++;});
+  const max=Math.max(1,...months.map(x=>x.count));root.replaceChildren();
+  months.forEach(m=>{const col=document.createElement("div");col.className="bar-column";col.innerHTML='<b>'+m.count+'</b><div class="bar-track"><div class="bar-fill" style="height:'+Math.max(2,m.count/max*100)+'%"></div></div><small>'+m.label+'</small>';root.append(col);});
+ }
+ function renderRequests(rows){
+  const root=document.getElementById("admin-request-list");root.replaceChildren();
+  if(!rows.length){root.innerHTML='<p class="subtle">No convoy requests received yet.</p>';return;}
+  rows.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).forEach(r=>{
+   const item=document.createElement("article");item.className="admin-item";
+   item.innerHTML='<h4>'+safe(r.eventName)+'</h4><p>'+safe(r.startLocation)+' → '+safe(r.destination)+' · '+safe(r.proposedDate)+' · '+safe(r.startTime)+' UTC</p><p>By '+safe(r.requesterName)+' · '+safe(r.requesterEmail)+' · '+safe(r.expectedDrivers)+' drivers</p><p>'+safe(r.description)+'</p><span class="state-pill">'+safe(String(r.status||"pending").toUpperCase())+'</span>';
+   const actions=document.createElement("div");actions.className="request-actions";
+   [["APPROVE","approved",""],["PENDING","pending",""],["DECLINE","declined","reject"]].forEach(([label,status,cls])=>{const b=document.createElement("button");b.textContent=label;b.className=cls;b.addEventListener("click",async()=>{b.disabled=true;try{await updateDoc(doc(db,"convoyRequests",r.id),{status,reviewedAt:serverTimestamp()});}catch(e){b.disabled=false;alert("Update failed: "+(e.code||e.message));}});actions.append(b);});
+   item.append(actions);root.append(item);
+  });
+ }
+ function renderEvents(rows){
+  const root=document.getElementById("admin-event-list");root.replaceChildren();
+  if(!rows.length){root.innerHTML='<p class="subtle">No convoy events scheduled.</p>';return;}
+  rows.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))).forEach(e=>{const item=document.createElement("article");item.className="admin-item";item.innerHTML='<h4>'+safe(e.title)+'</h4><p>'+safe(e.startLocation)+' → '+safe(e.destination)+'</p><p>'+safe(e.date)+' · '+safe(e.time)+' UTC · '+safe(e.capacity)+' drivers · '+safe(e.status)+'</p><p>'+safe(e.description||"")+'</p>';root.append(item);});
+ }
+}
