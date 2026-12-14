@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
@@ -15,6 +16,37 @@ const form = document.getElementById("auth-form");
 const page = document.body.dataset.authPage || "";
 const provider = new GoogleAuthProvider();
 let auth = null;
+let db = null;
+
+const syncMemberProfile = async user => {
+  if (!db || !user) return;
+  const memberRef = doc(db, "members", user.uid);
+  const providerIds = (user.providerData || []).map(item => item.providerId);
+  const profileData = {
+    displayName: user.displayName || "ATCN Driver",
+    email: user.email || "",
+    photoURL: user.photoURL || "",
+    providerIds,
+    lastSeenAt: serverTimestamp()
+  };
+  try {
+    const existing = await getDoc(memberRef);
+    if (!existing.exists()) profileData.createdAt = serverTimestamp();
+    await setDoc(memberRef, profileData, { merge: true });
+    const status = document.getElementById("auth-status");
+    if (status) {
+      status.textContent = "Member profile synced to ATCN database.";
+      status.dataset.kind = "success";
+    }
+  } catch (error) {
+    console.error("ATCN member profile sync failed:", error);
+    const status = document.getElementById("auth-status");
+    if (status) {
+      status.textContent = "Sign-in works, but the member database is not enabled or its security rules are not published yet.";
+      status.dataset.kind = "warning";
+    }
+  }
+};
 
 const message = (text, kind = "info") => {
   if (!statusEl) return;
@@ -46,6 +78,7 @@ if (!configured) {
   try {
     const app = initializeApp(config);
     auth = getAuth(app);
+    db = getFirestore(app);
   } catch (error) {
     message("Could not initialise the account service: " + friendlyError(error), "error");
   }
@@ -58,6 +91,7 @@ if (auth) {
     const avatar = document.getElementById("profile-avatar");
     if (page === "profile") {
       if (!user) { go("login.html?next=profile.html"); return; }
+      syncMemberProfile(user);
       const displayName = user.displayName || "ATCN Driver";
       if (name) name.textContent = displayName;
       if (email) email.textContent = user.email || "";
