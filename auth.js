@@ -52,8 +52,11 @@ const syncMemberProfile = async user => {
   } catch (error) {
     console.error("ATCN member profile sync failed:", error);
     if (status) {
-      status.textContent = "Member profile could not be saved. Check Firestore rules and the browser console, then share the exact error with ATCN.";
-      status.dataset.kind = "warning";
+      const detail = error && (error.code || error.message)
+        ? String(error.code || "firestore/error") + (error.message ? ": " + String(error.message) : "")
+        : "Unknown Firestore error";
+      status.textContent = "Member profile could not be saved — " + detail;
+      status.dataset.kind = "error";
     }
   }
 };
