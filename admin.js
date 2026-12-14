@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { initializeFirestore,collection,query,orderBy,onSnapshot,addDoc,doc,updateDoc,serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeFirestore,collection,query,orderBy,onSnapshot,addDoc,doc,updateDoc,serverTimestamp,limit } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const cfg=window.ATCN_FIREBASE_CONFIG||{};
 const errorBox=document.getElementById("admin-error"),content=document.getElementById("admin-content");
 const showError=msg=>{errorBox.hidden=false;errorBox.textContent=msg;};
@@ -41,6 +41,36 @@ function startLiveData(db,adminUid){
  onSnapshot(query(collection(db,"members")),snap=>{members.splice(0,members.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Member analytics unavailable: "+(e.code||e.message)));
  onSnapshot(query(collection(db,"convoyRequests")),snap=>{requests.splice(0,requests.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Convoy requests unavailable: "+(e.code||e.message)));
  onSnapshot(query(collection(db,"convoys")),snap=>{events.splice(0,events.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>{if(e.code!=="permission-denied")console.warn(e);});
+
+ const queueOperation=async(type,inputId,statusId)=>{
+  const field=document.getElementById(inputId);
+  const status=document.getElementById(statusId);
+  const payload=field.value.trim();
+  if(!payload){status.textContent="Enter a message or command first.";return;}
+  if(type==="serverConsole" && /[\\r\\n]/.test(payload)){status.textContent="Enter one command per request.";return;}
+  const button=document.getElementById(({gameChat:"queue-game-chat",serverConsole:"queue-server-command",discordAnnouncement:"queue-discord-message"})[type]);
+  button.disabled=true;status.textContent="Submitting to restricted admin queue…";
+  try{
+   await addDoc(collection(db,"opsCommands"),{type,payload,status:"queued",createdAt:serverTimestamp(),createdBy:adminUid});
+   field.value="";
+   status.textContent="Saved. NOT EXECUTED — the private host agent is not connected.";
+  }catch(e){status.textContent="Could not queue request: "+(e.code||e.message);}
+  finally{button.disabled=false;}
+ };
+ document.getElementById("queue-game-chat").addEventListener("click",()=>queueOperation("gameChat","game-chat-message","game-chat-status"));
+ document.getElementById("queue-server-command").addEventListener("click",()=>queueOperation("serverConsole","server-console-command","server-console-status"));
+ document.getElementById("queue-discord-message").addEventListener("click",()=>queueOperation("discordAnnouncement","discord-message","discord-status"));
+ onSnapshot(query(collection(db,"opsCommands"),orderBy("createdAt","desc"),limit(12)),snap=>{
+  const root=document.getElementById("ops-queue-list");root.replaceChildren();
+  if(!snap.size){root.innerHTML='<p class="subtle">No operations requests have been queued.</p>';return;}
+  snap.docs.forEach(d=>{
+   const v=d.data(),item=document.createElement("article");item.className="admin-item";
+   const label=({gameChat:"IN-GAME CHAT",serverConsole:"SERVER CONSOLE",discordAnnouncement:"DISCORD ANNOUNCEMENT"})[v.type]||"OPERATION";
+   item.innerHTML='<h4>'+safe(label)+' · '+safe(String(v.status||"queued").toUpperCase())+'</h4><p>'+safe(v.payload)+'</p><p class="subtle">'+safe(date(v.createdAt))+'</p>';
+   root.append(item);
+  });
+ },e=>{document.getElementById("ops-queue-list").textContent="Operations queue unavailable: "+(e.code||e.message);});
+
  const search=document.getElementById("member-search");search.addEventListener("input",()=>renderMembers(members));
  document.getElementById("admin-event-form").addEventListener("submit",async ev=>{
   ev.preventDefault();const form=ev.currentTarget,button=form.querySelector('button[type="submit"]'),status=document.getElementById("event-form-status");
