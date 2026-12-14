@@ -19,7 +19,19 @@ let auth = null;
 let db = null;
 
 const syncMemberProfile = async user => {
-  if (!db || !user) return;
+  const status = document.getElementById("auth-status");
+  if (!user) return;
+  if (status) {
+    status.textContent = "Signed in. Checking the ATCN member database…";
+    status.dataset.kind = "info";
+  }
+  if (!db) {
+    if (status) {
+      status.textContent = "Account sign-in is active, but Firestore did not initialise. Please report this message to ATCN.";
+      status.dataset.kind = "error";
+    }
+    return;
+  }
   const memberRef = doc(db, "members", user.uid);
   const providerIds = (user.providerData || []).map(item => item.providerId);
   const profileData = {
@@ -33,16 +45,14 @@ const syncMemberProfile = async user => {
     const existing = await getDoc(memberRef);
     if (!existing.exists()) profileData.createdAt = serverTimestamp();
     await setDoc(memberRef, profileData, { merge: true });
-    const status = document.getElementById("auth-status");
     if (status) {
       status.textContent = "Member profile synced to ATCN database.";
       status.dataset.kind = "success";
     }
   } catch (error) {
     console.error("ATCN member profile sync failed:", error);
-    const status = document.getElementById("auth-status");
     if (status) {
-      status.textContent = "Sign-in works, but the member database is not enabled or its security rules are not published yet.";
+      status.textContent = "Member profile could not be saved. Check Firestore rules and the browser console, then share the exact error with ATCN.";
       status.dataset.kind = "warning";
     }
   }
