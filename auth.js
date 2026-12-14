@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { initializeFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeFirestore, doc, getDoc, setDoc, serverTimestamp, collection, addDoc, query, where, orderBy, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
@@ -107,14 +107,72 @@ if (!configured) {
   }
 }
 
+
+const setupConvoyRequests = user => {
+  const requestForm = document.getElementById("convoy-request-form");
+  const formStatus = document.getElementById("convoy-form-status");
+  const ownList = document.getElementById("request-list");
+  const ownCount = document.getElementById("request-count");
+  const adminPanel = document.getElementById("admin-review");
+  const adminList = document.getElementById("admin-request-list");
+  const isAdmin = user.getIdTokenResult ? null : false;
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const renderCard = (id, data, admin) => {
+    const status = String(data.status || "pending");
+    const date = escapeHtml(data.proposedDate || "Date not set");
+    const card = document.createElement("article");
+    card.className = "request-item";
+    card.innerHTML = '<h3>'+escapeHtml(data.eventName)+'</h3><div class="request-meta">'+escapeHtml(data.startLocation)+' → '+escapeHtml(data.destination)+'<br>'+date+' · '+escapeHtml(data.startTime)+' UTC · '+escapeHtml(data.expectedDrivers)+' drivers'+(admin?'<br>Requested by '+escapeHtml(data.requesterName)+' ('+escapeHtml(data.requesterEmail)+')':'')+'</div><p class="request-description">'+escapeHtml(data.description)+'</p><span class="request-status '+escapeHtml(status)+'">'+escapeHtml(status.toUpperCase())+'</span>';
+    if(admin){
+      const actions=document.createElement("div");actions.className="request-actions";
+      for(const [label,next,cls] of [["APPROVE","approved",""],["MARK PENDING","pending",""],["DECLINE","declined","reject"]]){
+        const button=document.createElement("button");button.type="button";button.textContent=label;button.className=cls;
+        button.addEventListener("click",async()=>{button.disabled=true;try{await updateDoc(doc(db,"convoyRequests",id),{status:next,reviewedAt:serverTimestamp()});}catch(error){button.disabled=false;alert("Could not update request: "+(error.code||error.message));}});
+        actions.append(button);
+      }
+      card.append(actions);
+    }
+    return card;
+  };
+  if(requestForm){
+    requestForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const submit=requestForm.querySelector('button[type="submit"]');
+      const data=Object.fromEntries(new FormData(requestForm).entries());
+      data.expectedDrivers=Number(data.expectedDrivers);
+      data.requesterUid=user.uid;data.requesterName=user.displayName||"ATCN Driver";data.requesterEmail=user.email||"";
+      data.status="pending";data.createdAt=serverTimestamp();
+      submit.disabled=true;submit.textContent="SUBMITTING…";
+      try{await addDoc(collection(db,"convoyRequests"),data);requestForm.reset();if(formStatus)formStatus.textContent="Your convoy proposal has been submitted and is awaiting staff review.";}
+      catch(error){if(formStatus)formStatus.textContent="Submission failed: "+(error.code||error.message);}
+      finally{submit.disabled=false;submit.textContent="SUBMIT CONVOY REQUEST ↗";}
+    });
+  }
+  const ownQuery=query(collection(db,"convoyRequests"),where("requesterUid","==",user.uid),orderBy("createdAt","desc"));
+  onSnapshot(ownQuery,snapshot=>{
+    if(ownList){ownList.replaceChildren();if(!snapshot.size){ownList.innerHTML='<p class="muted">You have not submitted any convoy requests yet.</p>';}else snapshot.forEach(item=>ownList.append(renderCard(item.id,item.data(),false)));}
+    if(ownCount)ownCount.textContent=snapshot.size+" REQUEST"+(snapshot.size===1?"":"S");
+  },error=>{if(ownList)ownList.textContent="Could not load your requests: "+(error.code||error.message);});
+  user.getIdTokenResult(true).then(token=>{
+    if(!token.claims.admin||!adminPanel||!adminList)return;
+    adminPanel.hidden=false;
+    onSnapshot(query(collection(db,"convoyRequests"),orderBy("createdAt","desc")),snapshot=>{
+      adminList.replaceChildren();
+      if(!snapshot.size){adminList.innerHTML='<p class="muted">No convoy requests have been submitted yet.</p>';return;}
+      snapshot.forEach(item=>adminList.append(renderCard(item.id,item.data(),true)));
+    },error=>{adminList.textContent="Admin request feed unavailable: "+(error.code||error.message);});
+  }).catch(error=>console.error("ATCN admin claim check failed:",error));
+};
+
 if (auth) {
   onAuthStateChanged(auth, user => {
     const name = document.getElementById("profile-name");
     const email = document.getElementById("profile-email");
     const avatar = document.getElementById("profile-avatar");
-    if (page === "profile") {
+    if (page === "profile" || page === "convoys") {
       if (!user) { go("login.html?next=profile.html"); return; }
-      syncMemberProfile(user);
+      if (page === "profile") syncMemberProfile(user);
+      if (page === "convoys") setupConvoyRequests(user);
       const displayName = user.displayName || "ATCN Driver";
       if (name) name.textContent = displayName;
       if (email) email.textContent = user.email || "";
