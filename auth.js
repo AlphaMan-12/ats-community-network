@@ -115,7 +115,6 @@ const setupConvoyRequests = user => {
   const ownCount = document.getElementById("request-count");
   const adminPanel = document.getElementById("admin-review");
   const adminList = document.getElementById("admin-request-list");
-  const isAdmin = user.getIdTokenResult ? null : false;
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const renderCard = (id, data, admin) => {
     const status = String(data.status || "pending");
@@ -148,9 +147,9 @@ const setupConvoyRequests = user => {
       finally{submit.disabled=false;submit.textContent="SUBMIT CONVOY REQUEST ↗";}
     });
   }
-  const ownQuery=query(collection(db,"convoyRequests"),where("requesterUid","==",user.uid),orderBy("createdAt","desc"));
+  const ownQuery=query(collection(db,"convoyRequests"),where("requesterUid","==",user.uid));
   onSnapshot(ownQuery,snapshot=>{
-    if(ownList){ownList.replaceChildren();if(!snapshot.size){ownList.innerHTML='<p class="muted">You have not submitted any convoy requests yet.</p>';}else snapshot.forEach(item=>ownList.append(renderCard(item.id,item.data(),false)));}
+    if(ownList){ownList.replaceChildren();if(!snapshot.size){ownList.innerHTML='<p class="muted">You have not submitted any convoy requests yet.</p>';}else [...snapshot.docs].sort((a,b)=>(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0)).forEach(item=>ownList.append(renderCard(item.id,item.data(),false)));}
     if(ownCount)ownCount.textContent=snapshot.size+" REQUEST"+(snapshot.size===1?"":"S");
   },error=>{if(ownList)ownList.textContent="Could not load your requests: "+(error.code||error.message);});
   user.getIdTokenResult(true).then(token=>{
