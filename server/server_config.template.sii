@@ -5,7 +5,7 @@ server_config : _nameless.1 {
  description: "Official ATCN community convoy server"
  welcome_message: "Welcome to ATCN. Drive safely and follow the convoy rules."
  password: ""
- max_players: 8
+ max_players: 128
  max_vehicles_total: 100
  max_ai_vehicles_player: 50
  max_ai_vehicles_player_spawn: 50
