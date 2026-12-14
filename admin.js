@@ -23,7 +23,7 @@ else{
   document.getElementById("admin-signout").addEventListener("click",async()=>{await signOut(auth);location.href="login.html";});
  }
 }
-function startLiveData(db,adminUid){
+async function startLiveData(db,adminUid){
  const members=[],requests=[],events=[];
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=v=>{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleDateString():"—";};
