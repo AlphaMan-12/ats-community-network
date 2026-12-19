@@ -2,6 +2,7 @@ using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
+using System.Security.Cryptography;
 
 namespace ATCN.HostAgent;
 
@@ -191,7 +192,7 @@ internal static class CredentialVault
             };
             if (!CredWrite(ref item, 0)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Could not save credentials to Windows Credential Manager.");
         }
-        finally { Marshal.ZeroFreeGlobalAllocUnicode(memory); }
+        finally { CryptographicOperations.ZeroMemory(blob); Marshal.FreeHGlobal(memory); }
     }
 
     public static (string UserName, string Password)? Read(string target)
