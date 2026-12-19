@@ -15,6 +15,7 @@ internal static class Program
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
     private static string? _idToken;
     private static string? _uid;
+    private static DateTimeOffset _tokenExpiresAt;
     private static readonly CancellationTokenSource Stop = new();
 
     [STAThread]
@@ -67,7 +68,7 @@ internal static class Program
                 try
                 {
                     // Refresh the ID token periodically using the locally protected credential.
-                    await SignIn(email, password, Stop.Token);
+                    if (DateTimeOffset.UtcNow >= _tokenExpiresAt) await SignIn(email, password, Stop.Token);
                     await SetHeartbeat("online", Stop.Token);
                     Console.WriteLine($"Heartbeat OK · {DateTimeOffset.Now:T}");
                 }
@@ -104,6 +105,8 @@ internal static class Program
         using var json = JsonDocument.Parse(body);
         _idToken = json.RootElement.GetProperty("idToken").GetString();
         _uid = json.RootElement.GetProperty("localId").GetString();
+        var expiresIn = int.TryParse(json.RootElement.GetProperty("expiresIn").GetString(), out var seconds) ? seconds : 3600;
+        _tokenExpiresAt = DateTimeOffset.UtcNow.AddSeconds(Math.Max(60, expiresIn - 300));
         if (string.IsNullOrWhiteSpace(_idToken) || string.IsNullOrWhiteSpace(_uid))
             throw new InvalidOperationException("Firebase did not return a valid host identity.");
     }
