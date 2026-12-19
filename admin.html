@@ -17,7 +17,7 @@
 </div>
 <div class="admin-grid">
 <article class="admin-panel"><div class="panel-head"><div><span class="kicker">REGISTRATION ACTIVITY</span><h3>NEW MEMBER PROFILES</h3></div><span class="subtle">LAST 6 MONTHS</span></div><div id="registration-chart" class="bar-chart"><p class="subtle">Waiting for member data…</p></div></article>
-<article class="admin-panel"><div class="panel-head"><div><span class="kicker">ATS DEDICATED SERVER</span><h3>LIVE PLAYER STATUS</h3></div><span class="state-pill warning">NOT CONNECTED</span></div><div class="server-placeholder"><strong id="server-player-count">— / 8</strong><span>ONLINE PLAYERS</span><p>Live players, server health and session details need a secure ATS server-query bridge. This panel will not invent player counts.</p></div></article>
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">ATS DEDICATED SERVER</span><h3>LIVE PLAYER STATUS</h3></div><span class="state-pill warning">NOT CONNECTED</span></div><div class="server-placeholder"><strong id="server-player-count">— / 8</strong><span>ONLINE PLAYERS</span><p id="host-agent-detail">Host agent heartbeat not detected. Live player counts still require a separate ATS server-query bridge.</p></div></article>
 </div>
 </section>
 <section class="admin-section"><div class="section-head"><div><div class="kicker">MEMBER DIRECTORY / LIVE</div><h2>DRIVER REGISTRATIONS</h2></div><input id="member-search" class="admin-search" placeholder="Search name, email or callsign…"></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>DRIVER</th><th>EMAIL</th><th>CALLSIGN</th><th>MEMBER SINCE</th><th>LAST SEEN</th></tr></thead><tbody id="member-rows"><tr><td colspan="5">Loading member profiles…</td></tr></tbody></table></div></section>
@@ -36,7 +36,7 @@
 </div></section>
 <section class="admin-section"><div class="section-head"><div><div class="kicker">COMMUNITY PROPOSALS</div><h2>CONVOY REQUEST REVIEW</h2></div><a class="text-link" href="convoy-requests.html">OPEN REQUEST PAGE ↗</a></div><div id="admin-request-list" class="admin-list"><p class="subtle">Loading requests…</p></div></section>
 <section class="admin-section" id="operations-control">
-<div class="section-head"><div><div class="kicker">ADMIN OPERATIONS / COMMAND QUEUE</div><h2>OPERATIONS CONTROL</h2></div><span class="state-pill warning">HOST AGENT OFFLINE</span></div>
+<div class="section-head"><div><div class="kicker">ADMIN OPERATIONS / COMMAND QUEUE</div><h2>OPERATIONS CONTROL</h2></div><span id="host-agent-status" class="state-pill warning">HOST AGENT OFFLINE</span></div>
 <p class="subtle">Requests are saved to a restricted admin queue. They cannot execute until the private ATCN host agent is installed, authenticated and online.</p>
 <div class="integration-grid">
 <article class="integration-card"><span class="state-pill warning">HOST AGENT REQUIRED</span><h3>IN-GAME CHAT</h3><p>Prepare a message for convoy drivers. Delivery is pending a verified ATS chat transport.</p><textarea id="game-chat-message" rows="3" maxlength="400" placeholder="Message to convoy drivers…"></textarea><button class="button" id="queue-game-chat" type="button">QUEUE CHAT MESSAGE</button><p id="game-chat-status" class="form-status" role="status"></p></article>
