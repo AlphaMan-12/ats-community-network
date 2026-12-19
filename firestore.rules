@@ -102,6 +102,23 @@ service cloud.firestore {
       allow delete: if isAdmin() && settingId == 'publicLinks';
     }
 
+    match /hostAgents/{agentUid} {
+      allow read: if isAdmin();
+      allow create, update: if request.auth != null
+        && request.auth.uid == agentUid
+        && request.auth.token.hostAgent == true
+        && request.resource.data.keys().hasOnly(['status','hostname','agentVersion','lastSeenAt'])
+        && request.resource.data.status in ['online','offline']
+        && request.resource.data.hostname is string
+        && request.resource.data.hostname.size() <= 120
+        && request.resource.data.agentVersion is string
+        && request.resource.data.agentVersion.size() <= 30
+        && request.resource.data.lastSeenAt is timestamp
+        && request.resource.data.lastSeenAt <= request.time
+        && request.resource.data.lastSeenAt >= request.time - duration.value(2, 'm');
+      allow delete: if false;
+    }
+
     match /opsCommands/{commandId} {
       allow read: if isAdmin();
       allow create: if isAdmin()
