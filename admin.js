@@ -41,6 +41,18 @@ async function startLiveData(db,adminUid){
  onSnapshot(query(collection(db,"members")),snap=>{members.splice(0,members.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Member analytics unavailable: "+(e.code||e.message)));
  onSnapshot(query(collection(db,"convoyRequests")),snap=>{requests.splice(0,requests.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>showError("Convoy requests unavailable: "+(e.code||e.message)));
  onSnapshot(query(collection(db,"convoys")),snap=>{events.splice(0,events.length,...snap.docs.map(d=>({id:d.id,...d.data()})));updateMetrics();},e=>{if(e.code!=="permission-denied")console.warn(e);});
+ onSnapshot(collection(db,"hostAgents"),snap=>{
+  const status=document.getElementById("host-agent-status");
+  const detail=document.getElementById("host-agent-detail");
+  const latest=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.lastSeenAt?.toMillis?.()||0)-(a.lastSeenAt?.toMillis?.()||0))[0];
+  const seen=latest?.lastSeenAt?.toDate?.();
+  const online=!!latest && latest.status==="online" && !!seen && (Date.now()-seen.getTime())<90000;
+  status.textContent=online?"HOST AGENT ONLINE":"HOST AGENT OFFLINE";
+  status.classList.toggle("success",online);
+  status.classList.toggle("warning",!online);
+  if(online) detail.textContent="Connected to "+(latest.hostname||"host PC")+" · agent v"+(latest.agentVersion||"unknown")+" · heartbeat "+seen.toLocaleTimeString()+". ATS live player counts still require a separate server-query bridge.";
+  else detail.textContent=latest&&seen?"Last heartbeat from "+(latest.hostname||"host PC")+" at "+seen.toLocaleString()+". Agent is stale or offline. Live player counts still require a separate ATS server-query bridge.":"No host-agent heartbeat has been received. Live player counts still require a separate ATS server-query bridge.";
+ },e=>{const status=document.getElementById("host-agent-status");status.textContent="HOST STATUS UNAVAILABLE";status.classList.add("warning");document.getElementById("host-agent-detail").textContent="Could not read host-agent status: "+(e.code||e.message);});
 
  const linksForm=document.getElementById("public-links-form");
  if(linksForm){
