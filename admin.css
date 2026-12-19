@@ -163,3 +163,6 @@ body[data-auth-page="admin"] .admin-list{
   body[data-auth-page="admin"] main.admin-main{width:calc(100% - 36px)!important;padding-bottom:60px!important}
   body[data-auth-page="admin"] .section-head{align-items:center!important}
 }
+
+/* Host-agent live state */
+.state-pill.success{border-color:#236b55;color:#72e0b0}
