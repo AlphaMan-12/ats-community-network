@@ -17,7 +17,7 @@
 </div>
 <div class="admin-grid">
 <article class="admin-panel"><div class="panel-head"><div><span class="kicker">REGISTRATION ACTIVITY</span><h3>NEW MEMBER PROFILES</h3></div><span class="subtle">LAST 6 MONTHS</span></div><div id="registration-chart" class="bar-chart"><p class="subtle">Waiting for member data…</p></div></article>
-<article class="admin-panel"><div class="panel-head"><div><span class="kicker">ATS DEDICATED SERVER</span><h3>LIVE PLAYER STATUS</h3></div><span class="state-pill warning">NOT CONNECTED</span></div><div class="server-placeholder"><strong id="server-player-count">— / 8</strong><span>ONLINE PLAYERS</span><p id="host-agent-detail">Host agent heartbeat not detected. Live player counts still require a separate ATS server-query bridge.</p></div></article>
+<article class="admin-panel"><div class="panel-head"><div><span class="kicker">ATS DEDICATED SERVER</span><h3>LIVE PLAYER STATUS</h3></div><span class="state-pill warning">NOT CONNECTED</span></div><div class="server-placeholder"><strong id="server-player-count">— / 128</strong><span>ONLINE PLAYERS</span><p id="host-agent-detail">Host agent heartbeat not detected. Live player counts still require a separate ATS server-query bridge.</p></div></article>
 </div>
 </section>
 <section class="admin-section"><div class="section-head"><div><div class="kicker">MEMBER DIRECTORY / LIVE</div><h2>DRIVER REGISTRATIONS</h2></div><input id="member-search" class="admin-search" placeholder="Search name, email or callsign…"></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>DRIVER</th><th>EMAIL</th><th>CALLSIGN</th><th>MEMBER SINCE</th><th>LAST SEEN</th></tr></thead><tbody id="member-rows"><tr><td colspan="5">Loading member profiles…</td></tr></tbody></table></div></section>
@@ -28,7 +28,7 @@
 <label>EVENT NAME<input name="title" maxlength="90" required placeholder="ATCN Community Convoy"></label>
 <div class="form-pair"><label>DATE<input name="date" type="date" required></label><label>START TIME (UTC)<input name="time" type="time" required></label></div>
 <div class="form-pair"><label>START LOCATION<input name="startLocation" maxlength="100" required></label><label>DESTINATION<input name="destination" maxlength="100" required></label></div>
-<div class="form-pair"><label>MAX DRIVERS<input name="capacity" type="number" min="1" max="128" value="8" required></label><label>STATUS<select name="status"><option value="scheduled">Scheduled</option><option value="draft">Draft</option></select></label></div>
+<div class="form-pair"><label>MAX DRIVERS<input name="capacity" type="number" min="1" max="128" value="128" required></label><label>STATUS<select name="status"><option value="scheduled">Scheduled</option><option value="draft">Draft</option></select></label></div>
 <label>EVENT BRIEFING<textarea name="description" maxlength="1500" rows="4" placeholder="Route details, DLC requirements, rules and briefing…"></textarea></label>
 <button class="button" type="submit">SAVE CONVOY EVENT ↗</button><p id="event-form-status" class="form-status" role="status"></p>
 </form></article>
