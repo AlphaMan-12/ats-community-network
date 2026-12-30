@@ -20,7 +20,7 @@ ATS Convoy defaults to 8. Larger sessions require matching settings on the dedic
 4. Save both files. Preserve all other generated settings, ports, package references, moderator entries and private server token.
 5. Start the dedicated server again.
 
-ATCN's reference template is [server_config.template.sii](../server/server_config.template.sii). It is a reference, not a file to blindly overwrite the live config with.
+ATCN's reference templates are [server_config.template.sii](../server/server_config.template.sii) and [config_ds.template.cfg](../server/config_ds.template.cfg). It is a reference, not a file to blindly overwrite the live config with.
 
 **Important:** the active file locations depend on how the dedicated server was installed/launched. Edit the files belonging to the actual server instance, not a separate ATS player profile. If the console still reports 8, stop and verify which files the running process reads before trying again.
 
