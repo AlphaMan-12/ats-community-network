@@ -21,7 +21,7 @@ The 128-player setup requires matching values on the dedicated server and on eve
 4. Save both files and restart the dedicated server.
 5. Check the server console at startup. It should report a maximum of 128 players. If it still reports 8, the server is reading a different configuration location or the installed build is not accepting the value; do not assume the change applied.
 
-The template at `server/server_config.template.sii` now uses `max_players: 128`. It is a reference only; do not overwrite the live server config blindly. Preserve its generated structure, lobby details, ports, token and moderator entries.
+The templates `server/server_config.template.sii` and `server/config_ds.template.cfg` provide the matching 128-player server settings. It is a reference only; do not overwrite the live server config blindly. Preserve its generated structure, lobby details, ports, token and moderator entries.
 
 ### Every driver (including the admin)
 
